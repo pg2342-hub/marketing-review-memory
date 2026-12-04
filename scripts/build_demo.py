@@ -73,7 +73,7 @@ def build() -> str:
     am = s["amended"]
     lead_desc = (
         f"First pass flagged {wm['caught']} of {nv} real FDIC-cited claims; after one reviewer override changed the standard, "
-        f"{am['caught']} of {nv}, with {am['controls_approved']} of {nc} compliant controls still approved."
+        f"{am['caught']} of {nv}, with {am['controls_approved']} of {nc} control lines still approved."
     )
     data = json.dumps({"packets": packets, "cats": CAT_NAMES}, ensure_ascii=False).replace("</", "<\\/")
     tmpl = (ROOT / "scripts" / "page.html").read_text(encoding="utf-8")
@@ -97,6 +97,8 @@ def build() -> str:
         .replace("{{RW_OK}}", str(s["rewrites_cleared"]))
         .replace("{{AM_CAUGHT}}", str(am["caught"]))
         .replace("{{AM_CTL}}", str(am["controls_approved"]))
+        .replace("{{PRB_OK}}", str(s["probe"]["ok"]))
+        .replace("{{PRB_N}}", str(s["probe"]["cases"]))
         .replace("{{COST}}", f"{s['cost_usd']['total']:.2f}")
         .replace("{{TIMELINE}}", timeline_svg(packets))
         .replace("{{DATA}}", data)

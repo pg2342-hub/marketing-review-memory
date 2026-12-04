@@ -52,7 +52,7 @@ def timeline_svg(packets: list[dict]) -> str:
         for row, (name, ok) in enumerate(rows):
             cls = "pass" if ok else "fail"
             y = top + plot_h + 14 + row * (col + 2)
-            out.append(f'<rect x="{x+2:.1f}" y="{y:.1f}" width="{col-4:.1f}" height="{col-4:.1f}" rx="2" class="sq {cls}"><title>{esc(p["case"]["id"])}, {name}: {"sent back" if ok else "approved"}</title></rect>')
+            out.append(f'<rect x="{x+2:.1f}" y="{y:.1f}" width="{col-4:.1f}" height="{col-4:.1f}" rx="2" class="sq {cls}"><title>{esc(p["case"]["id"])}, {name}: {"flagged" if ok else "approved"}</title></rect>')
         d = p["case"]["date"]
         if d != prev_date:
             out.append(f'<text x="{x+2:.1f}" y="{h-4}" class="ax">{d[:7]}</text>')
@@ -72,7 +72,7 @@ def build() -> str:
     nv, nc = s["fdic_claims"], s["controls"]
     am = s["amended"]
     lead_desc = (
-        f"First pass sent back {wm['caught']} of {nv} real FDIC-cited claims; after one reviewer override changed the standard, "
+        f"First pass flagged {wm['caught']} of {nv} real FDIC-cited claims; after one reviewer override changed the standard, "
         f"{am['caught']} of {nv}, with {am['controls_approved']} of {nc} compliant controls still approved."
     )
     data = json.dumps({"packets": packets, "cats": CAT_NAMES}, ensure_ascii=False).replace("</", "<\\/")

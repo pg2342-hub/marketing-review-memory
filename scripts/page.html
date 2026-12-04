@@ -92,8 +92,8 @@
 <section class="ws" aria-labelledby="ws-h">
   <div class="wsbar">
     <div class="stats" id="ws-h">
-      <span><b>{{WM_CAUGHT}}</b>of {{NV}} real FDIC-cited claims sent back, first pass</span>
-      <span><b>{{AM_CAUGHT}}</b>of {{NV}} after one override changed the standard</span>
+      <span><b>{{WM_CAUGHT}}</b>of {{NV}} real FDIC-cited claims flagged on the first pass</span>
+      <span><b>{{AM_CAUGHT}}</b>of {{NV}} sent back after one override changed the standard</span>
       <span><b>{{AM_CTL}}</b>of {{NC}} compliant controls still approved</span>
     </div>
     <div class="seg" role="radiogroup" aria-label="Which review to show">
@@ -106,7 +106,7 @@
     <div class="queue" id="queue" role="list" aria-label="Review queue"></div>
     <div class="packet" id="packet" aria-live="polite"></div>
   </div>
-  <div class="legend"><span><i class="dot pass"></i>Right call (sent back an FDIC-cited claim, or approved a compliant control)</span><span><i class="dot fail"></i>Wrong call</span><span>Left dot: first pass. Right dot: amended standard.</span></div>
+  <div class="legend"><span><i class="dot pass"></i>Right call (flagged an FDIC-cited claim, or approved a compliant control)</span><span><i class="dot fail"></i>Wrong call</span><span>Left dot: first pass. Right dot: amended standard.</span></div>
 </section>
 
 <div class="layout">
@@ -122,10 +122,10 @@
   <p class="note">The agent did not quietly pick between the written standard and the reviewer's override; it surfaced the conflict. A correction changed later calls only once it was written into the standard the agent reviews against.</p>
 
   <h2 id="why">What memory added on the first pass</h2>
-  <p class="note">Each claim was reviewed with only the letters dated before it in memory, so the model never saw the call on the case in front of it. On these published claims, the first pass reached the same calls without memory ({{WO_CAUGHT}} of {{NV}}). What memory added was the trail: on {{CITED}} of the {{MEM_AVAIL}} claims that had earlier decisions to draw on, the packet says which past decision it relied on and how the new copy is similar, so the reviewer can check the reasoning instead of redoing it.</p>
+  <p class="note">Each claim was reviewed with only the letters dated before it in memory, so the model never saw the call on the case in front of it. On these published claims, the first pass reached the same calls without memory ({{WO_CAUGHT}} of {{NV}} flagged either way). What memory added was the trail: on {{CITED}} of the {{MEM_AVAIL}} claims that had earlier decisions to draw on, the packet says which past decision it relied on and how the new copy is similar, so the reviewer can check the reasoning instead of redoing it.</p>
 
   <h2 id="timeline">Every claim, three ways</h2>
-  <p class="note">One column per FDIC-cited claim, in letter order. The bar is how many earlier decisions were in memory. The squares show whether each review sent the claim back: with no memory, on the first pass, and under the amended standard.</p>
+  <p class="note">One column per FDIC-cited claim, in letter order. The bar is how many earlier decisions were in memory. The squares show whether each review flagged the claim (sent back or escalated): with no memory, on the first pass, and under the amended standard.</p>
   {{TIMELINE}}
 
   <h2 id="fix">From send back to approved</h2>

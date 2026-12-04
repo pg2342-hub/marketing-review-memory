@@ -160,7 +160,7 @@ def format_precedent(m: dict) -> str:
     return (
         f"[{m['id']}] {who} | channel: {m['channel']}\n"
         f"  copy: \"{m['quote']}\"\n"
-        f"  reviewer decision: send back | reasons: {', '.join(m['labels'])}\n"
+        f"  reviewer decision: {m.get('decision', 'send back')} | reasons: {', '.join(m['labels']) or 'none'}\n"
         f"  reviewer note: {m['reason']} | rule cited: {m['cite']}"
     )
 
@@ -312,6 +312,19 @@ def amended_requests(cases: list[dict]) -> list[tuple[str, dict]]:
     return reqs
 
 
+def load_probes() -> list[dict]:
+    return [json.loads(l) for l in (DATA / "probes.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()]
+
+
+def probe_requests() -> list[tuple[str, dict]]:
+    """New lines written after the amendment, each with its own fictional company file, to test both sides of the amended rule."""
+    reqs = []
+    for pr in load_probes():
+        file_ = [dict(f, same_partner=True) for f in pr["file"]]
+        reqs.append((f"prb-{pr['id']}", params(pr["quote"], pr["channel"], file_, amended=True)))
+    return reqs
+
+
 def session_requests(cases: list[dict]) -> list[tuple[str, dict]]:
     reqs = []
     for c in cases:
@@ -375,6 +388,7 @@ def grade(cases: list[dict]) -> dict:
     ses = load_raw("session")
     ovr = load_raw("override")
     amd = load_raw("amended")
+    prb = load_raw("probe")
     packets, summary_rows = [], []
     for c in cases:
         mem_prec = retrieve(c["quote"], memory_for(c, cases))
@@ -436,7 +450,7 @@ def grade(cases: list[dict]) -> dict:
         "cited_precedent": sum(1 for x in with_mem_avail if x[3]),
         "rewrites_reviewed": sum(1 for x in viol if x[4]),
         "rewrites_cleared": sum(1 for x in viol if x[4] and x[4]["recommendation"] == "approve"),
-        "cost_usd": {"main": cost(main), "rewrites": cost(rw), "session": cost(ses), "override": cost(ovr), "amended": cost(amd)},
+        "cost_usd": {"main": cost(main), "rewrites": cost(rw), "session": cost(ses), "override": cost(ovr), "amended": cost(amd), "probe": cost(prb)},
     }
     sess = [p for p in packets if p["session"]]
     summary["session"] = {
@@ -455,6 +469,16 @@ def grade(cases: list[dict]) -> dict:
         "newly_caught": [p["case"]["id"] for p in am if p["amended"]["grade"]["verdict_ok"] and not p["grade_with"]["verdict_ok"]],
         "lost": [p["case"]["id"] for p in am if p["grade_with"]["verdict_ok"] and not p["amended"]["grade"]["verdict_ok"]],
     }
+    probes = []
+    for pr in load_probes():
+        pk = prb.get(f"prb-{pr['id']}", {}).get("packet")
+        probes.append({"probe": pr, "packet": pk, "grade": grade_packet(pr, pk)})
+    summary["probe"] = {
+        "cases": len(probes),
+        "ok": sum(1 for x in probes if x["grade"]["verdict_ok"]),
+        "results": {x["probe"]["id"]: (x["packet"] or {}).get("recommendation") for x in probes},
+    }
+    (RESULTS / "probes.json").write_text(json.dumps(probes, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     summary["cost_usd"]["total"] = round(sum(summary["cost_usd"].values()), 4)
     (RESULTS / "summary.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
     (RESULTS / "packets.json").write_text(json.dumps(packets, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
@@ -463,7 +487,7 @@ def grade(cases: list[dict]) -> dict:
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--phase", choices=["main", "rewrites", "session", "override", "amended"])
+    ap.add_argument("--phase", choices=["main", "rewrites", "session", "override", "amended", "probe"])
     ap.add_argument("--grade", action="store_true")
     ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args(argv)
@@ -486,6 +510,8 @@ def main(argv: list[str] | None = None) -> int:
         run_batch("override", override_requests(cases))
     if a.phase == "session":
         run_batch("session", session_requests(cases))
+    if a.phase == "probe":
+        run_batch("probe", probe_requests())
     if a.grade:
         print(json.dumps(grade(cases), indent=2))
     return 0

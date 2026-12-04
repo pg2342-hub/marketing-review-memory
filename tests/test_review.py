@@ -53,6 +53,14 @@ class SessionTests(unittest.TestCase):
         self.assertEqual(len(ids), 22)
 
 
+class AmendedTests(unittest.TestCase):
+    def test_a_case_never_sees_its_own_override(self):
+        r = dict(review.amended_requests(review.load_cases()))
+        self.assertNotIn("OVR-1", r["amd-RC-2"]["messages"][0]["content"])
+        self.assertIn("OVR-1", r["amd-RC-5"]["messages"][0]["content"])
+        self.assertIn("Standard amended", r["amd-RC-5"]["system"][0]["text"])
+
+
 class GradeTests(unittest.TestCase):
     def pk(self, rec, cats):
         return {"recommendation": rec, "categories": cats, "issues": [], "precedents_used": [], "suggested_rewrite": "", "reviewer_question": ""}

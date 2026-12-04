@@ -90,8 +90,21 @@ def load_cases() -> list[dict]:
     return [json.loads(line) for line in (DATA / "cases.jsonl").read_text(encoding="utf-8").splitlines() if line.strip()]
 
 
-def system_prompt() -> list[dict]:
-    text = SYSTEM_INTRO + (DATA / "rule.md").read_text(encoding="utf-8")
+AMENDED = (
+    "Copy that does not mention deposit insurance, the FDIC, or insured status is outside this review and should be approved, "
+    "unless the same company's other copy in memory claims FDIC coverage. In that case, read the line as part of the company's "
+    "file: a line about where customer funds are held or which banks hold them, that does not name the insured bank or banks, "
+    "is a material omission under 328.102(b)(5)(i). (Standard amended after reviewer override OVR-1.)\nJudge what the copy says "
+    "in the channel given, as a reasonable consumer would read it."
+)
+
+
+def system_prompt(amended: bool = False) -> list[dict]:
+    intro = SYSTEM_INTRO
+    if amended:
+        old = intro[intro.index("Copy that does not mention"):]
+        intro = intro.replace(old, AMENDED + "\n\n")
+    text = intro + (DATA / "rule.md").read_text(encoding="utf-8")
     return [{"type": "text", "text": text, "cache_control": {"type": "ephemeral"}}]
 
 
@@ -163,11 +176,11 @@ def user_message(text: str, channel: str, precedents: list[dict] | None) -> str:
     return "\n\n".join(parts)
 
 
-def params(text: str, channel: str, precedents: list[dict] | None) -> dict:
+def params(text: str, channel: str, precedents: list[dict] | None, amended: bool = False) -> dict:
     return {
         "model": MODEL,
         "max_tokens": 16000,
-        "system": system_prompt(),
+        "system": system_prompt(amended),
         "output_config": {"effort": "medium", "format": {"type": "json_schema", "schema": SCHEMA}},
         "messages": [{"role": "user", "content": user_message(text, channel, precedents)}],
     }
@@ -285,6 +298,20 @@ def override_requests(cases: list[dict]) -> list[tuple[str, dict]]:
     return reqs
 
 
+def amended_requests(cases: list[dict]) -> list[tuple[str, dict]]:
+    """Every case again under the amended standard, with the partner file and the override in memory."""
+    ovr = load_overrides()
+    reqs = []
+    for c in cases:
+        prec = session_precedents(c, cases) if c["source"] == "fdic_letter" else retrieve(c["quote"], memory_for(c, cases))
+        p = params(c["quote"], c["channel"], prec, amended=True)
+        mine = [o for o in ovr if o["case"] != c["id"]]  # never show a case its own override
+        if mine:
+            p["messages"][0]["content"] += "\n\nReviewer overrides saved in memory:\n" + "\n".join(format_override(o) for o in mine)
+        reqs.append((f"amd-{c['id']}", p))
+    return reqs
+
+
 def session_requests(cases: list[dict]) -> list[tuple[str, dict]]:
     reqs = []
     for c in cases:
@@ -347,6 +374,7 @@ def grade(cases: list[dict]) -> dict:
     rw = load_raw("rewrites")
     ses = load_raw("session")
     ovr = load_raw("override")
+    amd = load_raw("amended")
     packets, summary_rows = [], []
     for c in cases:
         mem_prec = retrieve(c["quote"], memory_for(c, cases))
@@ -360,6 +388,7 @@ def grade(cases: list[dict]) -> dict:
         rw_pk = r.get("packet")
         sp = ses.get(f"ses-{c['id']}", {}).get("packet")
         op = ovr.get(f"ovr-{c['id']}", {}).get("packet")
+        ap_ = amd.get(f"amd-{c['id']}", {}).get("packet")
         packets.append({
             "case": c,
             "memory_size": len(memory_for(c, cases)),
@@ -371,6 +400,7 @@ def grade(cases: list[dict]) -> dict:
             "cited_valid": valid_cited,
             "cited_invalid": [i for i in cited if i not in valid_cited],
             "rewrite_review": rw_pk,
+            "amended": ap_ and {"packet": ap_, "grade": grade_packet(c, ap_)},
             "after_override": op and {"packet": op, "grade": grade_packet(c, op)},
             "session": sp and {"packet": sp, "grade": grade_packet(c, sp),
                                "same_partner": [p["id"] for p in session_precedents(c, cases) if p.get("same_partner")]},
@@ -406,7 +436,7 @@ def grade(cases: list[dict]) -> dict:
         "cited_precedent": sum(1 for x in with_mem_avail if x[3]),
         "rewrites_reviewed": sum(1 for x in viol if x[4]),
         "rewrites_cleared": sum(1 for x in viol if x[4] and x[4]["recommendation"] == "approve"),
-        "cost_usd": {"main": cost(main), "rewrites": cost(rw), "session": cost(ses), "override": cost(ovr)},
+        "cost_usd": {"main": cost(main), "rewrites": cost(rw), "session": cost(ses), "override": cost(ovr), "amended": cost(amd)},
     }
     sess = [p for p in packets if p["session"]]
     summary["session"] = {
@@ -417,6 +447,14 @@ def grade(cases: list[dict]) -> dict:
         "lost": [p["case"]["id"] for p in sess if p["grade_with"]["verdict_ok"] and not p["session"]["grade"]["verdict_ok"]],
     }
     summary["override"] = {p["case"]["id"]: p["after_override"]["packet"]["recommendation"] for p in packets if p["after_override"]}
+    am = [p for p in packets if p["amended"]]
+    summary["amended"] = {
+        "caught": sum(1 for p in am if p["case"]["expected"] == "send_back" and p["amended"]["grade"]["verdict_ok"]),
+        "controls_approved": sum(1 for p in am if p["case"]["expected"] == "approve" and p["amended"]["grade"]["verdict_ok"]),
+        "all_reasons": sum(1 for p in am if p["case"]["expected"] == "send_back" and p["amended"]["grade"]["all_reasons"]),
+        "newly_caught": [p["case"]["id"] for p in am if p["amended"]["grade"]["verdict_ok"] and not p["grade_with"]["verdict_ok"]],
+        "lost": [p["case"]["id"] for p in am if p["grade_with"]["verdict_ok"] and not p["amended"]["grade"]["verdict_ok"]],
+    }
     summary["cost_usd"]["total"] = round(sum(summary["cost_usd"].values()), 4)
     (RESULTS / "summary.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
     (RESULTS / "packets.json").write_text(json.dumps(packets, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
@@ -425,7 +463,7 @@ def grade(cases: list[dict]) -> dict:
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--phase", choices=["main", "rewrites", "session", "override"])
+    ap.add_argument("--phase", choices=["main", "rewrites", "session", "override", "amended"])
     ap.add_argument("--grade", action="store_true")
     ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args(argv)
@@ -442,6 +480,8 @@ def main(argv: list[str] | None = None) -> int:
         run_batch("main", main_requests(cases))
     if a.phase == "rewrites":
         run_batch("rewrites", rewrite_requests(cases))
+    if a.phase == "amended":
+        run_batch("amended", amended_requests(cases))
     if a.phase == "override":
         run_batch("override", override_requests(cases))
     if a.phase == "session":

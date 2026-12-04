@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       phase:
-        description: "main, rewrites, both, session, or override"
+        description: "main, rewrites, both, session, override, or amended"
         default: both
 jobs:
   record:
@@ -38,6 +38,11 @@ jobs:
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: python review.py --phase override
+      - name: Amended standard batch
+        if: inputs.phase == 'amended'
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: python review.py --phase amended
       - run: python review.py --grade
       - name: Commit results
         run: |

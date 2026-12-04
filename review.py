@@ -134,9 +134,18 @@ def retrieve(text: str, memory: list[dict], k: int = TOP_K) -> list[dict]:
     return [dict(m, score=round(s, 3)) for s, m in scored[:k] if s > 0]
 
 
+def session_precedents(case: dict, cases: list[dict]) -> list[dict]:
+    """Partner-file review: earlier decisions on the same company's copy come first, then the closest others."""
+    same = [c for c in cases if c["source"] == "fdic_letter" and c["url"] == case["url"] and c["seq"] < case["seq"]]
+    same = [dict(c, same_partner=True) for c in same[-5:]]
+    others = retrieve(case["quote"], memory_for(case, cases))
+    return same + others
+
+
 def format_precedent(m: dict) -> str:
+    who = "same company, decided earlier in this review" if m.get("same_partner") else f"decided {m['date']}"
     return (
-        f"[{m['id']}] decided {m['date']} | channel: {m['channel']}\n"
+        f"[{m['id']}] {who} | channel: {m['channel']}\n"
         f"  copy: \"{m['quote']}\"\n"
         f"  reviewer decision: send back | reasons: {', '.join(m['labels'])}\n"
         f"  reviewer note: {m['reason']} | rule cited: {m['cite']}"
@@ -245,6 +254,15 @@ def main_requests(cases: list[dict]) -> list[tuple[str, dict]]:
     return reqs
 
 
+def session_requests(cases: list[dict]) -> list[tuple[str, dict]]:
+    reqs = []
+    for c in cases:
+        prec = session_precedents(c, cases)
+        if c["source"] == "fdic_letter" and any(p.get("same_partner") for p in prec):
+            reqs.append((f"ses-{c['id']}", params(c["quote"], c["channel"], prec)))
+    return reqs
+
+
 def rewrite_requests(cases: list[dict]) -> list[tuple[str, dict]]:
     mem = load_raw("main")
     allmem = [c for c in cases if c["source"] == "fdic_letter"]
@@ -296,6 +314,7 @@ def cost(rows: dict[str, dict]) -> float:
 def grade(cases: list[dict]) -> dict:
     main = load_raw("main")
     rw = load_raw("rewrites")
+    ses = load_raw("session")
     packets, summary_rows = [], []
     for c in cases:
         mem_prec = retrieve(c["quote"], memory_for(c, cases))
@@ -307,6 +326,7 @@ def grade(cases: list[dict]) -> dict:
         cited = [p["id"] for p in (m.get("packet") or {}).get("precedents_used", [])]
         valid_cited = [i for i in cited if i in {p["id"] for p in mem_prec}]
         rw_pk = r.get("packet")
+        sp = ses.get(f"ses-{c['id']}", {}).get("packet")
         packets.append({
             "case": c,
             "memory_size": len(memory_for(c, cases)),
@@ -318,6 +338,8 @@ def grade(cases: list[dict]) -> dict:
             "cited_valid": valid_cited,
             "cited_invalid": [i for i in cited if i not in valid_cited],
             "rewrite_review": rw_pk,
+            "session": sp and {"packet": sp, "grade": grade_packet(c, sp),
+                               "same_partner": [p["id"] for p in session_precedents(c, cases) if p.get("same_partner")]},
         })
         summary_rows.append((c, gm, gk, valid_cited, rw_pk))
 
@@ -350,9 +372,17 @@ def grade(cases: list[dict]) -> dict:
         "cited_precedent": sum(1 for x in with_mem_avail if x[3]),
         "rewrites_reviewed": sum(1 for x in viol if x[4]),
         "rewrites_cleared": sum(1 for x in viol if x[4] and x[4]["recommendation"] == "approve"),
-        "cost_usd": {"main": cost(main), "rewrites": cost(rw)},
+        "cost_usd": {"main": cost(main), "rewrites": cost(rw), "session": cost(ses)},
     }
-    summary["cost_usd"]["total"] = round(summary["cost_usd"]["main"] + summary["cost_usd"]["rewrites"], 4)
+    sess = [p for p in packets if p["session"]]
+    summary["session"] = {
+        "cases": len(sess),
+        "caught_letter_memory": sum(1 for p in sess if p["grade_with"]["verdict_ok"]),
+        "caught_partner_file": sum(1 for p in sess if p["session"]["grade"]["verdict_ok"]),
+        "newly_caught": [p["case"]["id"] for p in sess if p["session"]["grade"]["verdict_ok"] and not p["grade_with"]["verdict_ok"]],
+        "lost": [p["case"]["id"] for p in sess if p["grade_with"]["verdict_ok"] and not p["session"]["grade"]["verdict_ok"]],
+    }
+    summary["cost_usd"]["total"] = round(sum(summary["cost_usd"].values()), 4)
     (RESULTS / "summary.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
     (RESULTS / "packets.json").write_text(json.dumps(packets, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     return summary
@@ -360,7 +390,7 @@ def grade(cases: list[dict]) -> dict:
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--phase", choices=["main", "rewrites"])
+    ap.add_argument("--phase", choices=["main", "rewrites", "session"])
     ap.add_argument("--grade", action="store_true")
     ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args(argv)
@@ -377,6 +407,8 @@ def main(argv: list[str] | None = None) -> int:
         run_batch("main", main_requests(cases))
     if a.phase == "rewrites":
         run_batch("rewrites", rewrite_requests(cases))
+    if a.phase == "session":
+        run_batch("session", session_requests(cases))
     if a.grade:
         print(json.dumps(grade(cases), indent=2))
     return 0

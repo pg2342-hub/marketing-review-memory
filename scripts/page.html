@@ -1,0 +1,211 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Marketing review with decision memory</title>
+<meta name="description" content="{{DESC}}">
+<style>
+.head{padding:8px 0 0}
+.head h1{margin:40px 0 14px}
+.head .lead{max-width:40em}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:56px;align-items:start;margin-top:8px}
+.side{position:sticky;top:24px;margin-top:64px;display:grid;gap:22px;font-size:14px;color:var(--ink-2)}
+.side h3{margin:0 0 6px;font:500 13px/1.3 var(--sans);color:var(--ink)}
+.side p{margin:0}
+.side nav a{display:block;padding:5px 0;color:var(--ink-2);text-decoration:none;border-bottom:1px solid var(--rule-soft)}
+.side nav a:hover{color:var(--ink)}
+.side pre{font-size:12px;margin:6px 0 0;white-space:pre-wrap}
+.point{font-size:17px;max-width:40em}
+.point b{font-weight:500}
+.seg{display:flex;width:fit-content;max-width:100%;flex-wrap:wrap;gap:2px;padding:3px;border:1px solid var(--rule);border-radius:999px;background:#f7f7f5}
+.seg button{min-height:34px;padding:0 14px;border:0;border-radius:999px;background:transparent;color:var(--ink-2);font:500 14px/1 var(--sans);cursor:pointer}
+.seg button[aria-checked=true]{background:var(--ink);color:var(--paper)}
+.note{color:var(--ink-2);font-size:15px;max-width:44em}
+/* workspace */
+.ws{margin:36px 0 0;border:1px solid var(--rule);border-radius:16px;background:#f7f7f5;overflow:hidden}
+.wsbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;padding:16px 22px;border-bottom:1px solid var(--rule)}
+.wsbar .stats{display:flex;flex-wrap:wrap;gap:6px 28px;font-size:14px;color:var(--ink-2)}
+.wsbar .stats b{font:300 26px/1 var(--serif);color:var(--ink);margin-right:6px}
+.panes{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);min-height:620px}
+.queue{border-right:1px solid var(--rule);max-height:760px;overflow:auto;background:var(--paper)}
+.qgroup{padding:10px 16px 4px;font:500 12px/1.3 var(--mono);color:var(--ink-2);position:sticky;top:0;background:var(--paper);border-bottom:1px solid var(--rule-soft)}
+.qitem{display:grid;grid-template-columns:1fr auto;gap:4px 10px;width:100%;text-align:left;padding:12px 16px;border:0;border-bottom:1px solid var(--rule-soft);background:transparent;cursor:pointer;font:400 14px/1.4 var(--sans);color:var(--ink)}
+.qitem:hover{background:#f7f7f5}
+.qitem[aria-current=true]{background:var(--green-wash)}
+.qitem .q{grid-column:1/-1;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.qitem .meta{font:400 12px/1.3 var(--mono);color:var(--ink-2)}
+.dots{display:inline-flex;gap:4px;align-items:center}
+.dot{width:10px;height:10px;border-radius:3px;border:1.5px solid transparent;display:inline-block}
+.dot.pass{background:var(--green)}.dot.fail{background:var(--paper);border-color:var(--ink)}
+.packet{padding:22px 26px 28px;background:#f7f7f5}
+.ptop{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.copy{margin:16px 0 6px;padding:16px 18px;background:var(--paper);border:1px solid var(--rule);border-radius:12px;font:300 20px/1.4 var(--serif)}
+.src{font-size:13px;color:var(--ink-2)}
+.badge{display:inline-flex;align-items:center;min-height:30px;padding:0 12px;border-radius:999px;font:500 13px/1 var(--mono);letter-spacing:.04em}
+.badge.approve{background:var(--green-wash);color:var(--green)}
+.badge.send_back{background:var(--ink);color:var(--paper)}
+.badge.escalate{border:1.5px dashed var(--ink);color:var(--ink)}
+.blk{margin-top:22px}
+.blk h3{margin:0 0 8px;font:500 13px/1.3 var(--sans);color:var(--ink)}
+.issue{padding:12px 14px;background:var(--paper);border:1px solid var(--rule-soft);border-radius:10px;margin-bottom:8px;font-size:15px}
+.issue .ex{font-style:italic}
+.tag{font:400 12px/1 var(--mono);border:1px solid var(--rule);border-radius:999px;padding:4px 8px;white-space:nowrap;display:inline-block;margin:0 4px 4px 0;background:var(--paper)}
+.tag.hit{background:var(--green-wash);border-color:var(--green-wash);color:var(--green-deep)}
+.tag.miss{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.prec{padding:12px 14px;border:1px solid var(--rule-soft);border-radius:10px;background:var(--paper);margin-bottom:8px;font-size:14px}
+.prec .why{color:var(--ink-2);margin-top:6px}
+.rw{padding:14px 16px;border-radius:10px;background:var(--paper);border:1px solid var(--rule);font-size:15px}
+.fdic{padding:14px 16px;border-radius:10px;border:1px solid var(--rule);background:var(--paper);font-size:15px}
+.muted{color:var(--ink-2)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 20px;padding:12px 22px;border-top:1px solid var(--rule);color:var(--ink-2);font-size:13px}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+/* timeline */
+.tl{width:100%;height:auto;display:block;margin:8px 0}
+.tl .grid{stroke:var(--rule-soft)}
+.tl .ax{font:400 11px var(--mono);fill:var(--ink-2)}
+.tl .mem{fill:#d9d8d2}
+.tl .sq.pass{fill:var(--green)}
+.tl .sq.fail{fill:var(--paper);stroke:var(--ink);stroke-width:1.2}
+/* try it */
+.try{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.try textarea{width:100%;min-height:150px;padding:12px;border:1px solid var(--rule);border-radius:12px;font:400 15px/1.45 var(--sans);resize:vertical;box-sizing:border-box}
+.try .out{border:1px solid var(--rule);border-radius:12px;padding:12px 14px;background:#f7f7f5;font-size:14px}
+.try .out li{margin-bottom:6px}
+@media (max-width:1000px){
+ .layout{grid-template-columns:minmax(0,1fr);gap:0}
+ .side{position:static;margin-top:48px}
+ .panes{grid-template-columns:minmax(0,1fr)}
+ .queue{max-height:300px;border-right:0;border-bottom:1px solid var(--rule)}
+ .try{grid-template-columns:1fr}
+}
+@media (max-width:640px){.packet{padding:18px}.wsbar{padding:14px 16px}.copy{font-size:18px}}
+</style></head><body><main>
+
+<div class="head">
+<h1>Marketing review with decision memory</h1>
+<p class="lead">A review desk for fintech marketing copy that mentions FDIC deposit insurance. For each ad, app screen or social post it prepares a packet for the human reviewer, and it starts from the closest decision the team already made, with the reasoning attached.</p>
+</div>
+
+<section class="ws" aria-labelledby="ws-h">
+  <div class="wsbar">
+    <div class="stats" id="ws-h">
+      <span><b>{{WM_ALL}}</b>of {{NV}} real FDIC-cited claims: every FDIC reason found, with memory</span>
+      <span><b>{{WO_ALL}}</b>of {{NV}} without memory</span>
+      <span><b>{{WM_CTL}}</b>of {{NC}} compliant controls approved</span>
+    </div>
+    <div class="seg" role="radiogroup" aria-label="Packet version">
+      <button type="button" role="radio" aria-checked="true" data-mode="with">With memory</button>
+      <button type="button" role="radio" aria-checked="false" data-mode="without">Without memory</button>
+    </div>
+  </div>
+  <div class="panes">
+    <div class="queue" id="queue" role="list" aria-label="Review queue"></div>
+    <div class="packet" id="packet" aria-live="polite"></div>
+  </div>
+  <div class="legend"><span><i class="dot pass"></i>Packet named every reason the FDIC gave (or approved a compliant control)</span><span><i class="dot fail"></i>Missed a reason</span><span>Left dot: with memory. Right dot: without.</span></div>
+</section>
+
+<div class="layout">
+<div class="content">
+  <h2 id="why">Why start from past decisions</h2>
+  <p class="point">The rule on deposit-insurance claims is short, but the calls are not. Is a customer testimonial an ad? Does naming the partner bank fix "insured up to $500K"? A reviewer who has seen the earlier letters answers in seconds; a new one starts from zero. Here every packet opens with the closest past decisions and the reasons behind them, and the model has to say which ones it relied on.</p>
+  <p class="note">Each case is reviewed with only the letters dated before it in memory, so the model never sees the call on the case in front of it. On the {{MEM_AVAIL}} claims that had earlier decisions to draw on, packets with memory named every FDIC reason on {{MA_WITH}}, against {{MA_WITHOUT}} without memory, and {{CITED}} cited a precedent they were actually given.</p>
+
+  <h2 id="timeline">Memory over time</h2>
+  <p class="note">One column per FDIC-cited claim, in letter order. The bar is how many earlier decisions were in memory. The squares below show whether the packet named every reason the FDIC gave, with memory (top) and without (bottom).</p>
+  {{TIMELINE}}
+
+  <h2 id="fix">From send back to approved</h2>
+  <p class="note">Every send back comes with a compliant rewrite. Each rewrite was then put through the same review as new copy: {{RW_OK}} of {{RW_N}} cleared. Open any case above to read its rewrite and how the second review went.</p>
+
+  <h2 id="try">Try your own copy</h2>
+  <p class="note">These are the cheap code checks that run before any model call, in your browser, plus the closest past decisions from memory. The full packet runs the model offline in the repo.</p>
+  <div class="try">
+    <textarea id="tryin" aria-label="Marketing copy to check">Your savings are 100% FDIC insured with us, up to $500,000.</textarea>
+    <div class="out" id="tryout" aria-live="polite"></div>
+  </div>
+</div>
+
+<aside class="side" aria-label="About this build">
+  <nav aria-label="On this page"><a href="#ws-h">Review queue</a><a href="#why">Why start from past decisions</a><a href="#timeline">Memory over time</a><a href="#fix">From send back to approved</a><a href="#try">Try your own copy</a></nav>
+  <div><h3>Data</h3><p>{{NV}} statements are quoted word for word from {{LETTERS}} public FDIC letters under Section 18(a)(4) of the FDI Act (2022 to 2025), linked on each case; the FDIC's stated reasons stand in for past reviewer decisions. The reason categories are this build's coding of those reasons. {{NC}} controls are synthetic, about fictional companies. The rule summary is written for this build and is not legal advice.</p></div>
+  <div><h3>Run it yourself</h3><p>Python 3.12. The reviews use Claude Opus 5.5 through the Message Batches API; this run of {{NV}} claims and {{NC}} controls, with and without memory plus rewrites, cost ${{COST}}.</p><pre>python review.py --dry-run
+python review.py --phase main
+python review.py --phase rewrites
+python review.py --grade</pre></div>
+  <div><a class="pill" href="https://github.com/pg2342-hub/{{REPO}}">Code on GitHub</a></div>
+</aside>
+</div>
+</main>
+<script>
+const D={{DATA}};
+const P=D.packets, CATS=D.cats;
+let mode='with', cur=0;
+const $=s=>document.querySelector(s);
+const e=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const recLabel={approve:'APPROVE',send_back:'SEND BACK',escalate:'ESCALATE'};
+function ok(p,which){const g=p[which==='with'?'grade_with':'grade_without'];return p.case.expected==='approve'?g.verdict_ok:g.all_reasons;}
+function groupName(c){return c.date==='synthetic'?'Synthetic controls':'FDIC letter, '+c.date;}
+function renderQueue(){
+  let h='',last='';
+  P.forEach((p,i)=>{const c=p.case,g=groupName(c);
+    if(g!==last){h+=`<div class="qgroup">${e(g)}</div>`;last=g;}
+    h+=`<button class="qitem" role="listitem" data-i="${i}" aria-current="${i===cur}"><span class="meta">${e(c.id)} · ${e(c.channel)}</span><span class="dots" aria-label="with memory ${ok(p,'with')?'matched':'missed'}, without memory ${ok(p,'without')?'matched':'missed'}"><i class="dot ${ok(p,'with')?'pass':'fail'}"></i><i class="dot ${ok(p,'without')?'pass':'fail'}"></i></span><span class="q">${e(c.quote)}</span></button>`;});
+  $('#queue').innerHTML=h;
+  document.querySelectorAll('.qitem').forEach(b=>b.addEventListener('click',()=>{cur=+b.dataset.i;renderQueue();renderPacket();}));
+}
+function renderPacket(){
+  const p=P[cur],c=p.case,pk=mode==='with'?p.with_memory:p.without_memory;
+  const labels=new Set(c.labels);
+  let h=`<div class="ptop"><span class="src">${e(c.id)} · ${e(c.channel)} · ${mode==='with'?p.memory_size+' earlier decisions in memory':'no memory'}</span>${pk?`<span class="badge ${pk.recommendation}">${recLabel[pk.recommendation]}</span>`:''}</div>`;
+  h+=`<div class="copy">"${e(c.quote)}"</div>`;
+  if(!pk){$('#packet').innerHTML=h+'<p class="muted">No packet recorded for this case.</p>';return;}
+  if(pk.issues.length){h+=`<div class="blk"><h3>Problems found</h3>`+pk.issues.map(i=>`<div class="issue"><span class="tag ${labels.has(i.category)?'hit':''}">${e(i.category)} ${e(CATS[i.category])}</span> <span class="muted">${e(i.section)}</span><div class="ex">"${e(i.excerpt)}"</div><div>${e(i.why)}</div></div>`).join('')+`</div>`;}
+  if(mode==='with'){
+    const used=new Map(pk.precedents_used.map(u=>[u.id,u.how_similar]));
+    h+=`<div class="blk"><h3>Started from</h3>`;
+    if(!p.retrieved.length)h+=`<p class="muted">Memory was empty or held nothing similar for this case.</p>`;
+    p.retrieved.forEach(r=>{h+=`<div class="prec"><span class="tag">${e(r.id)}</span><span class="muted">${e(r.date)} · ${r.labels.map(l=>e(l)).join(', ')}</span><div>"${e(r.quote)}"</div>${used.has(r.id)?`<div class="why">Relied on: ${e(used.get(r.id))}</div>`:`<div class="why">Retrieved, not relied on.</div>`}</div>`;});
+    h+=`</div>`;
+  }
+  if(pk.suggested_rewrite){
+    const rr=p.rewrite_review;
+    h+=`<div class="blk"><h3>Suggested rewrite</h3><div class="rw">${e(pk.suggested_rewrite)}</div>`;
+    if(mode==='with'&&rr)h+=`<p class="src">Second review of this rewrite: <span class="badge ${rr.recommendation}">${recLabel[rr.recommendation]}</span>${rr.recommendation!=='approve'&&rr.issues.length?' '+e(rr.issues[0].why):''}</p>`;
+    h+=`</div>`;
+  }
+  h+=`<div class="blk"><h3>Question for the reviewer</h3><p>${e(pk.reviewer_question)}</p></div>`;
+  if(c.source==='fdic_letter'){
+    const got=new Set([...pk.categories,...pk.issues.map(i=>i.category)]);
+    h+=`<div class="blk"><h3>What the FDIC said</h3><div class="fdic">${c.labels.map(l=>`<span class="tag ${got.has(l)?'hit':'miss'}">${e(l)} ${e(CATS[l])}${got.has(l)?'':', missed'}</span>`).join('')}<div>${e(c.reason)}. Cited: ${e(c.cite)}.</div><div class="src"><a href="${e(c.url)}">Read the letter (${e(c.date)})</a></div></div></div>`;
+  }else{
+    h+=`<div class="blk"><h3>Expected</h3><div class="fdic">Synthetic control written to follow the rule: should be approved.</div></div>`;
+  }
+  $('#packet').innerHTML=h;
+}
+document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-checked',String(x===b)));mode=b.dataset.mode;renderPacket();}));
+const first=P.findIndex(p=>p.case.id==='PP-2');cur=first>=0?first:0;
+renderQueue();renderPacket();
+/* try it: code checks plus nearest past decisions */
+const MEM=P.filter(p=>p.case.source==='fdic_letter').map(p=>p.case);
+const STOP=new Set('the a an and or of to in on for is are be by with your you our we it its that this as at from all can'.split(' '));
+const tok=t=>(t.toLowerCase().match(/[a-z0-9$%]+/g)||[]).filter(x=>!STOP.has(x));
+function nearest(t){const q=new Set(tok(t));return MEM.map(c=>{const d=new Set(tok(c.quote));let n=0;q.forEach(x=>{if(d.has(x))n++;});return [n/Math.sqrt((q.size||1)*(d.size||1)),c];}).filter(x=>x[0]>0).sort((a,b)=>b[0]-a[0]).slice(0,3).map(x=>x[1]);}
+function checks(t){
+  const s=t.toLowerCase(),f=[];const ins=/fdic|insured|deposit insurance/.test(s);
+  if(!ins){f.push(['ok','No deposit-insurance statement found. Outside this review.']);return f;}
+  const bank=/\b(bank|n\.a\.|savings association|trust)\b/.test(s.replace(/not an? (fdic[- ]insured )?bank|not a bank/g,''));
+  if(!bank)f.push(['R2','Mentions FDIC coverage but names no insured bank.']);
+  if(/\b(we are|we're|is) (fdic[- ]insured|a member of the fdic|member fdic)|\bour accounts are (fdic[- ])?insured/.test(s))f.push(['R1','Presents the company itself as insured or an FDIC member.']);
+  if(/100%|guarantee|can.t lose|no downside|risk[- ]free|fully (fdic[- ])?insured|protected against theft/.test(s))f.push(['R4','Absolute safety language overstates coverage.']);
+  const amts=[...s.matchAll(/\$\s?([0-9][0-9,.]*)\s*(k|m|million)?/g)].map(m=>{let v=parseFloat(m[1].replace(/,/g,''));if(m[2]==='k')v*=1e3;if(m[2]&&m[2][0]==='m')v*=1e6;return v;});
+  if(amts.some(v=>v>250000))f.push(['R4','Claims coverage above the $250,000 standard limit without explaining how.']);
+  if(/crypto|bitcoin|token|stock|prize|sweepstake|reward|earnings/.test(s)&&!/not (fdic[- ])?insured|not insured by the fdic/.test(s))f.push(['R3','A non-deposit product appears next to an insurance claim with no "not insured" disclosure.']);
+  if(/regulated by (the )?fdic|approved by (the )?fdic|endorsed by|joined the fdic|acceptance from .*fdic/.test(s))f.push(['R5','Implies the FDIC regulates or endorses the company.']);
+  if(/pass[- ]through/.test(s)&&!/condition/.test(s))f.push(['R6','Mentions pass-through coverage without saying conditions must be met.']);
+  if(!/only covers the failure|failure of (an |the )?(fdic[- ]insured )?bank/.test(s))f.push(['R6','Does not say FDIC insurance only covers the failure of the insured bank.']);
+  return f;
+}
+function runTry(){const t=$('#tryin').value,f=checks(t),n=nearest(t);
+  let h='<b>Code checks</b><ul>'+f.map(([c,m])=>`<li>${c==='ok'?'':'<span class="tag">'+e(c)+'</span> '}${e(m)}</li>`).join('')+'</ul>';
+  h+='<b>Closest past decisions</b><ul>'+(n.length?n.map(c=>`<li><span class="tag">${e(c.id)}</span> "${e(c.quote)}" <span class="muted">(${c.labels.join(', ')})</span></li>`).join(''):'<li class="muted">Nothing similar in memory.</li>')+'</ul>';
+  $('#tryout').innerHTML=h;}
+$('#tryin').addEventListener('input',runTry);runTry();
+</script></body></html>

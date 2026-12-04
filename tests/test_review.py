@@ -36,6 +36,23 @@ class MemoryTests(unittest.TestCase):
                 self.assertIn(lab, review.CATEGORIES)
 
 
+class SessionTests(unittest.TestCase):
+    def test_partner_file_puts_same_company_first_and_never_later_claims(self):
+        cases = review.load_cases()
+        by_id = {c["id"]: c for c in cases}
+        prec = review.session_precedents(by_id["RC-5"], cases)
+        same = [p["id"] for p in prec if p.get("same_partner")]
+        self.assertEqual(same, ["RC-1", "RC-2", "RC-3", "RC-4"])
+        self.assertTrue(all(p["same_partner"] for p in prec[: len(same)]))
+        self.assertNotIn("RC-6", [p["id"] for p in prec])
+
+    def test_session_requests_skip_first_claim_of_each_letter(self):
+        ids = [cid for cid, _ in review.session_requests(review.load_cases())]
+        self.assertNotIn("ses-RC-1", ids)
+        self.assertIn("ses-RC-5", ids)
+        self.assertEqual(len(ids), 22)
+
+
 class GradeTests(unittest.TestCase):
     def pk(self, rec, cats):
         return {"recommendation": rec, "categories": cats, "issues": [], "precedents_used": [], "suggested_rewrite": "", "reviewer_question": ""}

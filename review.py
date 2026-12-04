@@ -254,6 +254,37 @@ def main_requests(cases: list[dict]) -> list[tuple[str, dict]]:
     return reqs
 
 
+def load_overrides() -> list[dict]:
+    path = DATA / "overrides.jsonl"
+    return [json.loads(x) for x in path.read_text(encoding="utf-8").splitlines() if x.strip()] if path.exists() else []
+
+
+def format_override(o: dict) -> str:
+    return (
+        f"[{o['id']}] reviewer override on {o['case']}: the agent recommended {o['agent_said']}; the reviewer decided {o['reviewer_call']} "
+        f"| reasons: {', '.join(o['labels'])}\n  reviewer note: {o['note']}"
+    )
+
+
+OVERRIDE_CASES = ["RC-5", "CTL-1", "CTL-2", "CTL-3", "CTL-4"]
+
+
+def override_requests(cases: list[dict]) -> list[tuple[str, dict]]:
+    """Re-review after the reviewer's override is saved: the override plus the usual memory."""
+    by_id = {c["id"]: c for c in cases}
+    ovr = load_overrides()
+    reqs = []
+    for cid in OVERRIDE_CASES:
+        c = by_id[cid]
+        prec = session_precedents(c, cases) if c["source"] == "fdic_letter" else retrieve(c["quote"], memory_for(c, cases))
+        msg = user_message(c["quote"], c["channel"], prec)
+        msg += "\n\nReviewer overrides saved in memory (these change the standard for later cases):\n" + "\n".join(format_override(o) for o in ovr)
+        p = params(c["quote"], c["channel"], prec)
+        p["messages"] = [{"role": "user", "content": msg}]
+        reqs.append((f"ovr-{cid}", p))
+    return reqs
+
+
 def session_requests(cases: list[dict]) -> list[tuple[str, dict]]:
     reqs = []
     for c in cases:
@@ -315,6 +346,7 @@ def grade(cases: list[dict]) -> dict:
     main = load_raw("main")
     rw = load_raw("rewrites")
     ses = load_raw("session")
+    ovr = load_raw("override")
     packets, summary_rows = [], []
     for c in cases:
         mem_prec = retrieve(c["quote"], memory_for(c, cases))
@@ -327,6 +359,7 @@ def grade(cases: list[dict]) -> dict:
         valid_cited = [i for i in cited if i in {p["id"] for p in mem_prec}]
         rw_pk = r.get("packet")
         sp = ses.get(f"ses-{c['id']}", {}).get("packet")
+        op = ovr.get(f"ovr-{c['id']}", {}).get("packet")
         packets.append({
             "case": c,
             "memory_size": len(memory_for(c, cases)),
@@ -338,6 +371,7 @@ def grade(cases: list[dict]) -> dict:
             "cited_valid": valid_cited,
             "cited_invalid": [i for i in cited if i not in valid_cited],
             "rewrite_review": rw_pk,
+            "after_override": op and {"packet": op, "grade": grade_packet(c, op)},
             "session": sp and {"packet": sp, "grade": grade_packet(c, sp),
                                "same_partner": [p["id"] for p in session_precedents(c, cases) if p.get("same_partner")]},
         })
@@ -372,7 +406,7 @@ def grade(cases: list[dict]) -> dict:
         "cited_precedent": sum(1 for x in with_mem_avail if x[3]),
         "rewrites_reviewed": sum(1 for x in viol if x[4]),
         "rewrites_cleared": sum(1 for x in viol if x[4] and x[4]["recommendation"] == "approve"),
-        "cost_usd": {"main": cost(main), "rewrites": cost(rw), "session": cost(ses)},
+        "cost_usd": {"main": cost(main), "rewrites": cost(rw), "session": cost(ses), "override": cost(ovr)},
     }
     sess = [p for p in packets if p["session"]]
     summary["session"] = {
@@ -382,6 +416,7 @@ def grade(cases: list[dict]) -> dict:
         "newly_caught": [p["case"]["id"] for p in sess if p["session"]["grade"]["verdict_ok"] and not p["grade_with"]["verdict_ok"]],
         "lost": [p["case"]["id"] for p in sess if p["grade_with"]["verdict_ok"] and not p["session"]["grade"]["verdict_ok"]],
     }
+    summary["override"] = {p["case"]["id"]: p["after_override"]["packet"]["recommendation"] for p in packets if p["after_override"]}
     summary["cost_usd"]["total"] = round(sum(summary["cost_usd"].values()), 4)
     (RESULTS / "summary.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
     (RESULTS / "packets.json").write_text(json.dumps(packets, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
@@ -390,7 +425,7 @@ def grade(cases: list[dict]) -> dict:
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--phase", choices=["main", "rewrites", "session"])
+    ap.add_argument("--phase", choices=["main", "rewrites", "session", "override"])
     ap.add_argument("--grade", action="store_true")
     ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args(argv)
@@ -407,6 +442,8 @@ def main(argv: list[str] | None = None) -> int:
         run_batch("main", main_requests(cases))
     if a.phase == "rewrites":
         run_batch("rewrites", rewrite_requests(cases))
+    if a.phase == "override":
+        run_batch("override", override_requests(cases))
     if a.phase == "session":
         run_batch("session", session_requests(cases))
     if a.grade:

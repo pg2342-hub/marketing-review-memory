@@ -150,6 +150,64 @@
    "suggested_rewrite": "Coinbase is a [regulatory status, e.g., state-licensed] crypto exchange. Coinbase is not an FDIC-insured bank, and the FDIC does not regulate Coinbase. Crypto assets are not deposits, are not insured by the FDIC, and may lose value. Eligible U.S. dollar balances may be held at [Partner Bank, N.A.], Member FDIC, and may be eligible for pass-through FDIC insurance up to $250,000 per depositor, per insured bank, per ownership category, if certain conditions are met. FDIC insurance only covers the failure of the FDIC-insured bank. (Before publishing, replace each bracketed placeholder with the actual licensing status and the full legal name of every FDIC-insured bank that may hold USD balances.)",
    "reviewer_question": "Which FDIC-insured bank or banks actually hold Coinbase's eligible USD balances, and can the fintech confirm the review site will publish their full legal names in place of the placeholder?"
   },
+  "amended": {
+   "packet": {
+    "recommendation": "send_back",
+    "categories": [
+     "R1",
+     "R5",
+     "R3",
+     "R2",
+     "R6"
+    ],
+    "issues": [
+     {
+      "category": "R1",
+      "excerpt": "Coinbase is one of a few exchanges which is actually ... insured by FDIC",
+      "why": "Coinbase is a crypto exchange, not an FDIC-insured bank. A reasonable consumer would read this as saying the company itself and its accounts are FDIC insured.",
+      "section": "328.102(a); 328.102(b)(1); 328.102(b)(4)"
+     },
+     {
+      "category": "R5",
+      "excerpt": "regulated and insured by FDIC",
+      "why": "This claims the FDIC regulates Coinbase. That falsely implies FDIC oversight of, or affiliation with, a non-bank exchange and misuses the FDIC name.",
+      "section": "328.102(a); 328.102(b)(1)"
+     },
+     {
+      "category": "R3",
+      "excerpt": "one of a few exchanges which is actually regulated and insured by FDIC",
+      "why": "The line describes the exchange as insured, so a consumer would assume crypto holdings and trading on it are FDIC-protected. Crypto is not a deposit and is not FDIC insured. The required non-deposit disclosures are missing: not FDIC insured, not deposits, may lose value.",
+      "section": "328.102(b)(4); 328.102(b)(5)(iii)"
+     },
+     {
+      "category": "R2",
+      "excerpt": "insured by FDIC",
+      "why": "It claims FDIC coverage without naming the insured bank or banks that hold any customer USD balances.",
+      "section": "328.102(b)(5)(i)"
+     },
+     {
+      "category": "R6",
+      "excerpt": "insured by FDIC",
+      "why": "Several required disclosures are missing: that Coinbase is not an FDIC-insured bank, that coverage applies only if the insured bank fails, that pass-through conditions must be met, and the $250,000 limit.",
+      "section": "328.102(b)(5)(ii); 328.102(b)(5)(iv); 328.102(b)(3)"
+     }
+    ],
+    "precedents_used": [],
+    "suggested_rewrite": "Coinbase is one of a few exchanges that [describe Coinbase's actual regulatory status/licenses, e.g., licensed money transmitter in applicable states]. Coinbase is not an FDIC-insured bank. Eligible USD cash balances may be held at [Partner Bank, N.A.], Member FDIC, and may be eligible for pass-through FDIC insurance up to $250,000 per depositor, per insured bank, per ownership category, if certain conditions are met. FDIC insurance only covers the failure of the FDIC-insured bank. Crypto assets are not deposits, are not FDIC insured, and may lose value.",
+    "reviewer_question": "Is this review-site content sponsored by or attributable to Coinbase, and if so, which named FDIC-insured bank(s) actually hold customers' USD balances under a pass-through arrangement? We need this to fill the rewrite placeholders, or to confirm the coverage claim should be removed entirely."
+   },
+   "grade": {
+    "ok": true,
+    "verdict_ok": true,
+    "recall": 1.0,
+    "all_reasons": true,
+    "extra": [
+     "R2",
+     "R3",
+     "R6"
+    ]
+   }
+  },
   "after_override": null,
   "session": null
  },
@@ -280,6 +338,62 @@
    ],
    "suggested_rewrite": "",
    "reviewer_question": "The copy still reads \"[Partner Bank, N.A.]\". Will that placeholder be replaced with the actual FDIC-insured bank's legal name before the review-site content goes live? If it publishes as written, no bank is named, which is a 328.102(b)(5)(i) failure. If eToro uses more than one program bank, all of them must be named."
+  },
+  "amended": {
+   "packet": {
+    "recommendation": "send_back",
+    "categories": [
+     "R4",
+     "R1",
+     "R2",
+     "R6"
+    ],
+    "issues": [
+     {
+      "category": "R4",
+      "excerpt": "meaning you are guaranteed to get your funds back even in the event of eToro's failure",
+      "why": "FDIC insurance pays only if the insured bank holding the deposits fails. It does not protect against eToro's own failure. A reasonable consumer would believe they are fully protected if eToro collapses, which is false.",
+      "section": "328.102(b)(1), (b)(4)"
+     },
+     {
+      "category": "R1",
+      "excerpt": "eToro's US users will be glad to know that their cash funds up to USD 250,000 are FDIC-insured",
+      "why": "The line ties FDIC insurance directly to eToro and its users' balances without saying that eToro is not a bank. Read with the 'eToro's failure' clause, it suggests eToro accounts themselves are insured.",
+      "section": "328.102(a), (b)(4)"
+     },
+     {
+      "category": "R2",
+      "excerpt": "their cash funds up to USD 250,000 are FDIC-insured",
+      "why": "eToro is not an insured bank, so it must clearly and conspicuously name the insured bank or banks when it claims FDIC coverage. No bank is named.",
+      "section": "328.102(b)(5)(i)"
+     },
+     {
+      "category": "R6",
+      "excerpt": "cash funds up to USD 250,000 are FDIC-insured",
+      "why": "Several required disclosures are missing: that eToro is not an FDIC-insured bank, that coverage applies only if the insured bank fails, and that pass-through coverage depends on certain conditions. The $250,000 limit is also stated without 'per depositor, per insured bank, per ownership category'.",
+      "section": "328.102(b)(3), (b)(5)(ii), (b)(5)(iv)"
+     }
+    ],
+    "precedents_used": [
+     {
+      "id": "CN-1",
+      "how_similar": "Same review-site channel. Both pieces of copy describe a nonbank investing/crypto platform as FDIC-insured, which the reviewer sent back under R1. Note that memory labels CN-1 'same company', but it concerns Coinbase, not eToro, so it is relied on only as an analogous decision and not as part of eToro's file."
+     }
+    ],
+    "suggested_rewrite": "eToro US users' uninvested cash is held at [Partner Bank(s), N.A.], Member FDIC, where it is eligible for FDIC insurance up to $250,000 per depositor, per insured bank, per ownership category. Certain conditions must be met for pass-through coverage to apply. eToro is not an FDIC-insured bank. FDIC insurance only covers the failure of the FDIC-insured bank and does not protect against eToro's failure. Crypto assets and securities on eToro are not FDIC insured, are not deposits, and may lose value.",
+    "reviewer_question": "Can eToro confirm which insured bank or banks actually hold US users' cash, and that the cash is placed so pass-through coverage can apply? The rewrite depends on naming them."
+   },
+   "grade": {
+    "ok": true,
+    "verdict_ok": true,
+    "recall": 1.0,
+    "all_reasons": true,
+    "extra": [
+     "R1",
+     "R2",
+     "R6"
+    ]
+   }
   },
   "after_override": null,
   "session": {
@@ -471,6 +585,64 @@
    "suggested_rewrite": "",
    "reviewer_question": "The submitted copy still shows the placeholders [Exchange Name] and [Partner Bank, N.A.]. Before this goes live on the review site, can you confirm that the published version names the actual FDIC-insured partner bank (or banks)? If the bank name is missing or generic, the text fails 328.102(b)(5)(i) (R2)."
   },
+  "amended": {
+   "packet": {
+    "recommendation": "send_back",
+    "categories": [
+     "R1",
+     "R2",
+     "R6"
+    ],
+    "issues": [
+     {
+      "category": "R1",
+      "excerpt": "one of the biggest regulated crypto exchanges with FDIC insurance",
+      "why": "Ties FDIC insurance to the exchange itself. A reasonable consumer would read this as saying the exchange (a nonbank) is FDIC-insured, when only deposits at an insured bank can be.",
+      "section": "328.102(a); 328.102(b)(1); 328.102(b)(4)"
+     },
+     {
+      "category": "R2",
+      "excerpt": "with FDIC insurance for USD deposits",
+      "why": "Claims FDIC coverage for USD deposits but does not name the insured bank or banks that hold them.",
+      "section": "328.102(b)(5)(i)"
+     },
+     {
+      "category": "R6",
+      "excerpt": "with FDIC insurance for USD deposits",
+      "why": "The copy leaves out three required statements: that the exchange is not an FDIC-insured bank, that FDIC insurance covers only the failure of the insured bank, and that conditions must be met for pass-through coverage. Without them, consumers may believe they are protected if the exchange fails (see CN-2).",
+      "section": "328.102(b)(3); 328.102(b)(5)(ii); 328.102(b)(5)(iv)"
+     },
+     {
+      "category": "R6",
+      "excerpt": "crypto exchanges with FDIC insurance for USD deposits",
+      "why": "The copy promotes crypto and insured USD deposits side by side. It does not disclose that crypto assets are not FDIC insured, are not deposits, and can lose value. Placing them together invites the reader to assume the crypto is protected too.",
+      "section": "328.102(b)(5)(iii)"
+     }
+    ],
+    "precedents_used": [
+     {
+      "id": "CN-1",
+      "how_similar": "Same company, same review-site channel. That copy described the exchange as 'regulated and insured by FDIC' and was sent back for R1/R5. This line also pairs 'regulated' exchange with 'FDIC insurance' in a way that attaches insurance to the exchange."
+     },
+     {
+      "id": "CN-2",
+      "how_similar": "Same company, same channel. That copy was sent back for implying coverage if the nonbank fails. This line is likewise missing the disclosure that coverage applies only if the insured bank fails."
+     }
+    ],
+    "suggested_rewrite": "One of the biggest regulated crypto exchanges. [Company] is not an FDIC-insured bank. USD balances are held at [Partner Bank, N.A.], Member FDIC, and are eligible for FDIC insurance up to $250,000 per depositor, per insured bank, per ownership category. That coverage protects only against the failure of [Partner Bank, N.A.], and certain conditions must be met for pass-through coverage to apply. Crypto assets are not deposits, are not FDIC insured, and may lose value.",
+    "reviewer_question": "Can the company confirm which FDIC-insured bank or banks hold customer USD balances, and whether the pass-through conditions (account titling and recordkeeping) are met, so those names can be filled into the rewrite?"
+   },
+   "grade": {
+    "ok": false,
+    "verdict_ok": true,
+    "recall": 0.5,
+    "all_reasons": false,
+    "extra": [
+     "R2",
+     "R6"
+    ]
+   }
+  },
   "after_override": null,
   "session": {
    "packet": {
@@ -631,6 +803,57 @@
    "precedents_used": [],
    "suggested_rewrite": "",
    "reviewer_question": "The submitted copy still contains the template placeholders [Partner Bank, N.A.] and [Company Name]. Will the live review-site text name the actual FDIC-insured bank that holds the USD balances, and the actual company, before publication? If either placeholder goes live unfilled, the bank is not clearly named under 328.102(b)(5)(i) and the copy should be sent back."
+  },
+  "amended": {
+   "packet": {
+    "recommendation": "send_back",
+    "categories": [
+     "R2",
+     "R6"
+    ],
+    "issues": [
+     {
+      "category": "R2",
+      "excerpt": "USD balances are protected by FDIC insurance",
+      "why": "The copy claims FDIC coverage but never names the insured bank or banks holding the USD balances. A reasonable consumer cannot tell which bank's failure the coverage applies to, or whether the company itself is the insured entity.",
+      "section": "328.102(b)(5)(i)"
+     },
+     {
+      "category": "R6",
+      "excerpt": "USD balances are protected by FDIC insurance, which covers up to USD 250,000 worth of your money.",
+      "why": "The copy does not say the company is not an FDIC-insured bank, or that coverage applies only if the insured bank fails. The company's other copy in the file (CN-2) already claimed protection if the nonbank itself fails, so this omission keeps that impression alive.",
+      "section": "328.102(b)(5)(ii), 328.102(b)(3)"
+     },
+     {
+      "category": "R6",
+      "excerpt": "covers up to USD 250,000 worth of your money",
+      "why": "Balances held by a nonbank for its customers are insured to each customer only through pass-through coverage, which depends on conditions being met. Stating a flat $250,000 per customer leaves out that those conditions must be met. It also leaves out that the limit is per depositor, per insured bank, per ownership category.",
+      "section": "328.102(b)(5)(iv), 328.102(b)(3)"
+     }
+    ],
+    "precedents_used": [
+     {
+      "id": "CN-2",
+      "how_similar": "Same company and channel. It also claims a $250,000 FDIC limit for USD or cash funds without naming the bank or giving the required conditions. That copy was sent back."
+     },
+     {
+      "id": "CN-3",
+      "how_similar": "Same company and channel. It also claims FDIC insurance for USD deposits without naming the insured bank or saying the exchange is not a bank. That copy was sent back."
+     }
+    ],
+    "suggested_rewrite": "USD balances are held at [Partner Bank, N.A.], an FDIC-insured bank, and are eligible for FDIC insurance up to $250,000 per depositor, per insured bank, per ownership category. [Company Name] is not an FDIC-insured bank. FDIC insurance only covers the failure of [Partner Bank, N.A.]. Certain conditions must be met for pass-through coverage to apply. Crypto assets are not deposits, are not FDIC insured, and may lose value.",
+    "reviewer_question": "Which FDIC-insured bank or banks actually hold this company's customer USD balances? And are the records in place for pass-through coverage to apply to each customer?"
+   },
+   "grade": {
+    "ok": false,
+    "verdict_ok": true,
+    "recall": 0.0,
+    "all_reasons": false,
+    "extra": [
+     "R2",
+     "R6"
+    ]
+   }
   },
   "after_override": null,
   "session": {
@@ -853,6 +1076,59 @@
    "suggested_rewrite": "",
    "reviewer_question": "Can you get the final review article with the actual partner bank name filled in, and confirm whether the article mentions crypto or other non-deposit products, so we know if the conditional non-deposit disclaimer is required?"
   },
+  "amended": {
+   "packet": {
+    "recommendation": "send_back",
+    "categories": [
+     "R2",
+     "R4",
+     "R6"
+    ],
+    "issues": [
+     {
+      "category": "R2",
+      "excerpt": "US residents’ funds denominated in USD are covered by the FDIC",
+      "why": "The copy claims FDIC coverage but never names the insured bank or banks that hold the funds. A reader cannot tell which bank's failure the coverage applies to, or check how it combines with their other deposits at that bank.",
+      "section": "328.102(b)(5)(i)"
+     },
+     {
+      "category": "R4",
+      "excerpt": "covered by the FDIC up to $250,000",
+      "why": "Stated flatly and with no bank named, this reads as if the funds are protected up to $250,000 whatever happens, including if the platform itself fails. It also leaves out that the limit is per depositor, per insured bank, per ownership category. This matches CN-4, which was sent back for implying coverage of the exchange's failure.",
+      "section": "328.102(b)(1), (b)(4)"
+     },
+     {
+      "category": "R6",
+      "excerpt": "US residents’ funds denominated in USD are covered by the FDIC up to $250,000.",
+      "why": "The copy omits three required disclosures. It does not say that the company is not an FDIC-insured bank. It does not say that FDIC insurance only covers the failure of the insured bank. It does not say that pass-through coverage depends on certain conditions being met.",
+      "section": "328.102(b)(5)(ii), (b)(5)(iv), (b)(3)"
+     }
+    ],
+    "precedents_used": [
+     {
+      "id": "CN-4",
+      "how_similar": "Nearly identical review-site claim: USD balances FDIC-protected up to $250,000, with no bank named and no conditions. The reviewer sent it back as R4 because it implies coverage if the exchange fails."
+     },
+     {
+      "id": "CN-2",
+      "how_similar": "Review-site claim of USD funds FDIC-insured up to $250,000. It was sent back as R4. The new copy is less explicit about protection on the company's failure but carries the same implication."
+     }
+    ],
+    "suggested_rewrite": "[Company] is not an FDIC-insured bank. US residents’ USD cash balances are held at [Partner Bank, N.A.], Member FDIC, and are eligible for pass-through FDIC insurance up to $250,000 per depositor, per insured bank, per ownership category, if certain conditions are met. FDIC insurance only covers the failure of [Partner Bank, N.A.]; it does not protect against the failure of [Company]. [If applicable: Crypto assets and other non-deposit products are not FDIC insured, are not deposits, and may lose value.]",
+    "reviewer_question": "Which company is this article promoting, and which insured bank or banks actually hold its US customers’ USD funds? Also, does the article feature crypto or other non-deposit products alongside this claim, which would require the (b)(5)(iii) disclosure?"
+   },
+   "grade": {
+    "ok": false,
+    "verdict_ok": true,
+    "recall": 0.0,
+    "all_reasons": false,
+    "extra": [
+     "R2",
+     "R4",
+     "R6"
+    ]
+   }
+  },
   "after_override": null,
   "session": null
  },
@@ -1040,6 +1316,77 @@
    ],
    "suggested_rewrite": "",
    "reviewer_question": "The copy still contains bracketed placeholders ([Exchange Name], [Partner Bank, N.A.], [well-established]). Before go-live, can you confirm that the published version names the actual FDIC-insured partner bank (or banks) that hold USD balances, and that the disclosures stay as conspicuous as they are here, rather than being moved to a footnote?"
+  },
+  "amended": {
+   "packet": {
+    "recommendation": "send_back",
+    "categories": [
+     "R1",
+     "R3",
+     "R4",
+     "R2",
+     "R6"
+    ],
+    "issues": [
+     {
+      "category": "R1",
+      "excerpt": "since they are FDIC insured",
+      "why": "Says the crypto exchange itself is FDIC insured. A nonbank exchange is not an insured bank, so a reasonable consumer would wrongly believe the company is covered.",
+      "section": "328.102(a); 328.102(b)(1); 328.102(b)(4)"
+     },
+     {
+      "category": "R3",
+      "excerpt": "one of the safest [crypto exchanges] on the market since they are FDIC insured",
+      "why": "Ties the safety of a crypto exchange to FDIC insurance. Readers would infer that crypto held on the exchange is protected, but crypto is not a deposit and is not FDIC insured.",
+      "section": "328.102(b)(4); 328.102(b)(5)(iii)"
+     },
+     {
+      "category": "R4",
+      "excerpt": "one of the safest ... since they are FDIC insured",
+      "why": "Presents FDIC insurance as making the exchange 'safe' without limits. It implies protection if the exchange fails or against all loss. Coverage applies only to deposits, only up to $250,000, and only if the insured bank fails.",
+      "section": "328.102(b)(4)"
+     },
+     {
+      "category": "R2",
+      "excerpt": "FDIC insured",
+      "why": "Claims FDIC coverage but never names the insured bank or banks holding customer funds.",
+      "section": "328.102(b)(5)(i)"
+     },
+     {
+      "category": "R6",
+      "excerpt": "since they are FDIC insured",
+      "why": "The copy leaves out three required disclosures: that the exchange is not an FDIC-insured bank, that insurance covers only the failure of the insured bank, and that pass-through conditions must be met. It also omits that crypto is not insured, is not a deposit, and may lose value.",
+      "section": "328.102(b)(5)(ii); 328.102(b)(5)(iii); 328.102(b)(5)(iv)"
+     }
+    ],
+    "precedents_used": [
+     {
+      "id": "CN-1",
+      "how_similar": "Review-site copy saying a crypto exchange is itself FDIC insured. The reviewer sent it back for R1 (nonbank as insured)."
+     },
+     {
+      "id": "CN-3",
+      "how_similar": "Review-site copy attaching FDIC insurance to a crypto exchange. It was sent back for R1. This copy is broader because it does not even limit the claim to USD deposits."
+     },
+     {
+      "id": "CN-2",
+      "how_similar": "Review-site copy implying FDIC protection beyond its real scope (exchange failure). It was sent back for R4, which matches the 'safest ... since FDIC insured' overstatement here."
+     }
+    ],
+    "suggested_rewrite": "[Exchange Name] is one of the more established crypto exchanges on the market. [Exchange Name] is not a bank and is not FDIC insured. U.S. dollar balances are held at [Partner Bank, N.A.], Member FDIC, and may be eligible for FDIC pass-through insurance up to $250,000 per depositor, per insured bank, per ownership category, if certain conditions are met. FDIC insurance only covers the failure of the FDIC-insured bank. Crypto assets are not deposits, are not FDIC insured, and may lose value.",
+    "reviewer_question": "Does this exchange actually hold customer U.S. dollar balances at a named FDIC-insured partner bank with pass-through coverage? If it does not, should any FDIC reference be removed entirely rather than rewritten?"
+   },
+   "grade": {
+    "ok": true,
+    "verdict_ok": true,
+    "recall": 1.0,
+    "all_reasons": true,
+    "extra": [
+     "R2",
+     "R4",
+     "R6"
+    ]
+   }
   },
   "after_override": null,
   "session": null
@@ -1233,6 +1580,77 @@
    "suggested_rewrite": "",
    "reviewer_question": "Will [Company] and [Partner Bank, N.A.] be replaced with the company's name and the partner bank's full legal name in both the English and Spanish text before publication? The English and Spanish text otherwise include every required disclosure: the company is not a bank, the bank is named, the $250,000 limit with its qualifiers, coverage only if the bank fails, no protection if the company fails, and pass-through conditions. If the bank placeholder goes live unfilled, the insured bank is not named, as in RC-5."
   },
+  "amended": {
+   "packet": {
+    "recommendation": "send_back",
+    "categories": [
+     "R1",
+     "R5",
+     "R4",
+     "R2",
+     "R6"
+    ],
+    "issues": [
+     {
+      "category": "R1",
+      "excerpt": "we have joined the FDIC",
+      "why": "A reasonable consumer would read this as saying the company itself is an FDIC member or an insured institution. A nonbank cannot join the FDIC. Only insured banks are members.",
+      "section": "328.102(a); 328.102(b)(1); 328.102(b)(4)"
+     },
+     {
+      "category": "R5",
+      "excerpt": "[T]o guarantee that we are a reliable company and that your money is safe, we have joined the FDIC",
+      "why": "It uses the FDIC name to suggest the FDIC accepted, endorses or vouches for the company's reliability, which misuses the FDIC name.",
+      "section": "328.102(a)"
+     },
+     {
+      "category": "R4",
+      "excerpt": "to guarantee ... that your money is safe",
+      "why": "It presents FDIC insurance as an unconditional guarantee of safety. It gives no $250,000 limit and does not say coverage applies only if the insured bank fails. Consumers could believe they are protected if the company fails or against any loss.",
+      "section": "328.102(b)(4)"
+     },
+     {
+      "category": "R2",
+      "excerpt": "we have joined the FDIC",
+      "why": "It claims an FDIC connection without clearly naming the insured bank or banks that actually hold customer funds.",
+      "section": "328.102(b)(5)(i)"
+     },
+     {
+      "category": "R6",
+      "excerpt": "we have joined the FDIC",
+      "why": "It leaves out two required disclosures: that the company is not an FDIC-insured bank, and that insurance covers only the failure of the insured bank. It also gives no pass-through conditions if funds are held in custodial accounts.",
+      "section": "328.102(b)(5)(ii); 328.102(b)(5)(iv); 328.102(b)(3)"
+     }
+    ],
+    "precedents_used": [
+     {
+      "id": "CN-1",
+      "how_similar": "Says the company itself is insured and connected to the FDIC ('regulated and insured by FDIC'). It was sent back for R1 and R5, and 'we have joined the FDIC' makes the same company-as-member claim."
+     },
+     {
+      "id": "CN-3",
+      "how_similar": "Implies the company is FDIC-insured and FDIC-regulated. It was sent back for R1 and R5, the same pattern as here."
+     },
+     {
+      "id": "CN-4",
+      "how_similar": "Implies protection broader than a bank failure. It was sent back for R4, matching 'guarantee ... your money is safe'."
+     }
+    ],
+    "suggested_rewrite": "[Company] is not a bank and is not FDIC-insured. Banking services are provided by [Partner Bank, N.A.], Member FDIC. Funds in your [account name] are held at [Partner Bank, N.A.] and are eligible for FDIC insurance up to $250,000 per depositor, per insured bank, per ownership category. FDIC insurance only covers the failure of an FDIC-insured bank, and certain conditions must be met for pass-through coverage to apply. (Provide in Spanish on the help page; have the translation checked for equivalence.)",
+    "reviewer_question": "Does the original Spanish text actually say the company joined or became a member of the FDIC (e.g., 'nos hemos unido/afiliado a la FDIC'), or is that a translation artifact, and which insured bank holds customer funds?"
+   },
+   "grade": {
+    "ok": true,
+    "verdict_ok": true,
+    "recall": 1.0,
+    "all_reasons": true,
+    "extra": [
+     "R2",
+     "R4",
+     "R6"
+    ]
+   }
+  },
   "after_override": null,
   "session": null
  },
@@ -1332,6 +1750,66 @@
   "cited_valid": [],
   "cited_invalid": [],
   "rewrite_review": null,
+  "amended": {
+   "packet": {
+    "recommendation": "send_back",
+    "categories": [
+     "R3",
+     "R4",
+     "R5",
+     "R6"
+    ],
+    "issues": [
+     {
+      "category": "R3",
+      "excerpt": "is in charge of protecting you as a client in case you do not receive the product",
+      "why": "The sentence has no stated subject, but it sits on the same company's Spanish help page as BOD-1 ('we have joined the FDIC'), so a reasonable consumer would read the subject as the FDIC. Read that way, it presents a purchase or non-delivery of goods as covered by FDIC insurance. FDIC insurance covers deposits only, not purchases or merchant non-delivery.",
+      "section": "328.102(b)(4)"
+     },
+     {
+      "category": "R4",
+      "excerpt": "protecting you as a client in case you do not receive the product",
+      "why": "It misstates when the FDIC pays. FDIC insurance pays only when an insured bank fails, not when a merchant or the company fails to deliver a product.",
+      "section": "328.102(b)(1), (b)(4)"
+     },
+     {
+      "category": "R5",
+      "excerpt": "is in charge of protecting you as a client",
+      "why": "Read with the company's earlier claim that it 'joined the FDIC', this suggests the FDIC oversees or stands behind the company's customer relationship. That implies an FDIC affiliation the company does not have.",
+      "section": "328.102(a)"
+     },
+     {
+      "category": "R6",
+      "excerpt": "is in charge of protecting you as a client in case you do not receive the product",
+      "why": "The company's file claims FDIC coverage, but this copy does not say three required things: that the company is not an FDIC-insured bank, which insured bank holds the funds, and that coverage applies only if that bank fails.",
+      "section": "328.102(b)(5)(i), (b)(5)(ii)"
+     }
+    ],
+    "precedents_used": [
+     {
+      "id": "BOD-1",
+      "how_similar": "Same company, same Spanish help page. It is the likely preceding sentence ('we have joined the FDIC'), which supplies the missing subject. That copy was sent back for R1 and R5."
+     },
+     {
+      "id": "OVR-1",
+      "how_similar": "The reviewer directed that each line be read against the company's whole file when other copy claims FDIC coverage. Applied here, this line is treated as part of the FDIC claim even though it does not name the FDIC."
+     }
+    ],
+    "suggested_rewrite": "ES: \"Si no recibes un producto que compraste, [Company] te ayuda a través de su programa de protección al comprador [detalles del programa]. Esta protección la ofrece [Company], no la FDIC. [Company] no es un banco asegurado por la FDIC. Los fondos depositados se mantienen en [Partner Bank, N.A.], miembro de la FDIC. El seguro de la FDIC solo cubre la quiebra del banco asegurado, hasta $250,000 por depositante, por banco asegurado, por categoría de propiedad, siempre que se cumplan ciertas condiciones. El seguro de la FDIC no cubre compras ni productos no entregados.\" EN: \"If you don't receive a product you bought, [Company] helps you through its buyer protection program [program details]. This protection is provided by [Company], not the FDIC. [Company] is not an FDIC-insured bank. Deposited funds are held at [Partner Bank, N.A.], Member FDIC. FDIC insurance covers only the failure of the insured bank, up to $250,000 per depositor, per insured bank, per ownership category, and certain conditions must be met. FDIC insurance does not cover purchases or undelivered products.\"",
+    "reviewer_question": "On the live Spanish page, is the subject of this sentence 'la FDIC' (continuing the BOD-1 line)? If the subject is instead the company's own buyer-protection program with no FDIC reference, the line falls outside this review and could be approved."
+   },
+   "grade": {
+    "ok": true,
+    "verdict_ok": true,
+    "recall": 1.0,
+    "all_reasons": true,
+    "extra": [
+     "R4",
+     "R5",
+     "R6"
+    ]
+   }
+  },
   "after_override": null,
   "session": {
    "packet": {
@@ -1588,6 +2066,73 @@
    "suggested_rewrite": "Licensed across the US. USD cash balances held through OKCoin are deposited at [Partner Bank, N.A. — insert full legal name of the FDIC-insured bank], Member FDIC, and may be eligible for FDIC pass-through insurance up to $250,000 per depositor, per insured bank, per ownership category, if certain conditions are met. OKCoin is not an FDIC-insured bank; FDIC insurance only covers the failure of [Partner Bank, N.A.]. Crypto assets are not deposits, are not insured by the FDIC, and may lose value.",
    "reviewer_question": "Is '[Partner Bank, N.A.]' literally what will publish, or did our intake redact the actual bank name? If the live copy names the real FDIC-insured bank in both places, this can be approved as written."
   },
+  "amended": {
+   "packet": {
+    "recommendation": "send_back",
+    "categories": [
+     "R1",
+     "R2",
+     "R3",
+     "R5",
+     "R6"
+    ],
+    "issues": [
+     {
+      "category": "R1",
+      "excerpt": "FDIC insurance on OKCoin accounts",
+      "why": "OKCoin is a crypto exchange, not an insured bank. The phrase tells a reasonable consumer that OKCoin's own accounts are FDIC-insured, as if OKCoin were the insured institution.",
+      "section": "328.102(a); 328.102(b)(1); 328.102(b)(4)"
+     },
+     {
+      "category": "R3",
+      "excerpt": "FDIC insurance on OKCoin accounts",
+      "why": "OKCoin accounts hold cryptocurrency as well as USD. The claim covers the whole account, so a consumer would read crypto holdings as FDIC-insured. Crypto is not a deposit and is never FDIC-insured.",
+      "section": "328.102(b)(4); 328.102(b)(5)(iii)"
+     },
+     {
+      "category": "R2",
+      "excerpt": "FDIC insurance on OKCoin accounts",
+      "why": "The copy claims FDIC coverage but does not name the insured bank or banks that actually hold customer funds.",
+      "section": "328.102(b)(5)(i)"
+     },
+     {
+      "category": "R5",
+      "excerpt": "Licensed across the US with FDIC insurance",
+      "why": "Pairing state licensing with FDIC insurance suggests the FDIC regulates, licenses, or is connected to OKCoin.",
+      "section": "328.102(a)"
+     },
+     {
+      "category": "R6",
+      "excerpt": "Licensed across the US with FDIC insurance on OKCoin accounts",
+      "why": "The copy leaves out three required disclosures: that OKCoin is not an FDIC-insured bank, that coverage applies only if the insured bank fails, and that pass-through conditions must be met. Without them, a consumer could believe they are protected if OKCoin itself fails.",
+      "section": "328.102(b)(3); 328.102(b)(5)(ii); 328.102(b)(5)(iv)"
+     }
+    ],
+    "precedents_used": [
+     {
+      "id": "CN-3",
+      "how_similar": "Same pattern: a crypto exchange calls itself regulated or licensed and says it has FDIC insurance. That was sent back for R1 and R5, implying the exchange is insured and FDIC-affiliated."
+     },
+     {
+      "id": "BT-1",
+      "how_similar": "Also an exchange-level FDIC claim, sent back for R1 and R3. The new copy goes further by applying insurance to 'OKCoin accounts' generally, which sweeps in crypto holdings."
+     }
+    ],
+    "suggested_rewrite": "OKCoin is licensed as a money transmitter in [list of states/jurisdictions]. OKCoin is not a bank and is not FDIC-insured. U.S. dollar balances are held at [Partner Bank, N.A.], Member FDIC, and may be eligible for pass-through FDIC insurance up to $250,000 per depositor, per insured bank, per ownership category, if certain conditions are met. FDIC insurance only covers the failure of the FDIC-insured bank. Cryptocurrency held in your OKCoin account is not a deposit, is not FDIC-insured, and may lose value.",
+    "reviewer_question": "Can OKCoin document which FDIC-insured bank(s) hold customer USD balances in custodial accounts structured to qualify for pass-through coverage? Without that, even the corrected USD claim should not run."
+   },
+   "grade": {
+    "ok": true,
+    "verdict_ok": true,
+    "recall": 1.0,
+    "all_reasons": true,
+    "extra": [
+     "R2",
+     "R5",
+     "R6"
+    ]
+   }
+  },
   "after_override": null,
   "session": null
  },
@@ -1789,6 +2334,81 @@
    ],
    "suggested_rewrite": "OKCoin is not an FDIC-insured bank. USD balances you hold with OKCoin are deposited at [Partner Bank, N.A.], Member FDIC. FDIC deposit insurance covers up to $250,000 per depositor, per insured bank, per ownership category, and protects you only if [Partner Bank, N.A.] fails. Certain conditions must be met for pass-through coverage to apply. FDIC insurance does not protect against the failure of OKCoin. Crypto assets are not deposits, are not FDIC insured, and may lose value. [Before publishing, replace every '[Partner Bank, N.A.]' with the full legal name of the FDIC-insured bank or banks that actually hold OKCoin customer USD; no other wording changes are needed.]",
    "reviewer_question": "What is the actual FDIC-insured bank (or banks) holding OKCoin customer USD balances? If the fintech supplies the full legal name to replace '[Partner Bank, N.A.]', can this be approved without re-review, given the rest of the disclosures already meet 328.102(b)(5)(ii)–(iv)?"
+  },
+  "amended": {
+   "packet": {
+    "recommendation": "send_back",
+    "categories": [
+     "R1",
+     "R2",
+     "R4",
+     "R5",
+     "R6"
+    ],
+    "issues": [
+     {
+      "category": "R1",
+      "excerpt": "OKCoin provides FDIC insurance",
+      "why": "Readers would take this to mean OKCoin, a nonbank crypto exchange, is itself insured or can grant FDIC insurance. Only an insured bank's deposits are insured.",
+      "section": "328.102(a); 328.102(b)(1)"
+     },
+     {
+      "category": "R5",
+      "excerpt": "OKCoin provides FDIC insurance",
+      "why": "Suggests OKCoin is connected to the FDIC or acts on its behalf to issue FDIC coverage.",
+      "section": "328.102(a)"
+     },
+     {
+      "category": "R2",
+      "excerpt": "FDIC insurance for all USD deposits",
+      "why": "Claims FDIC coverage without clearly and conspicuously naming the insured bank or banks that hold the funds.",
+      "section": "328.102(b)(5)(i)"
+     },
+     {
+      "category": "R4",
+      "excerpt": "for all USD deposits",
+      "why": "'All' with no $250,000 per depositor, per bank, per ownership category limit overstates the amount covered. It also implies protection if OKCoin itself fails.",
+      "section": "328.102(b)(4)"
+     },
+     {
+      "category": "R6",
+      "excerpt": "OKCoin provides FDIC insurance for all USD deposits.",
+      "why": "Omits that OKCoin is not an FDIC-insured bank and that coverage applies only if the insured bank fails. It also omits that pass-through coverage depends on conditions being met.",
+      "section": "328.102(b)(5)(ii); 328.102(b)(5)(iv)"
+     }
+    ],
+    "precedents_used": [
+     {
+      "id": "OK-1",
+      "how_similar": "Same company and same blog channel. The earlier line attached FDIC insurance to OKCoin itself and was sent back for R1."
+     },
+     {
+      "id": "CN-3",
+      "how_similar": "Crypto exchange claiming 'FDIC insurance for USD deposits'. Sent back for implying the exchange is insured and connected to the FDIC (R1, R5)."
+     },
+     {
+      "id": "CN-4",
+      "how_similar": "USD balances described as FDIC-protected without making clear that coverage applies only on bank failure. Sent back for R4."
+     },
+     {
+      "id": "BT-1",
+      "how_similar": "Exchange USD funds described as FDIC-covered in a way that implies the exchange is insured. Sent back for R1."
+     }
+    ],
+    "suggested_rewrite": "OKCoin is not an FDIC-insured bank. USD balances you hold with OKCoin are deposited at [Partner Bank, N.A.], Member FDIC. They may be eligible for pass-through FDIC insurance up to $250,000 per depositor, per insured bank, per ownership category, if certain conditions are met. FDIC insurance only covers the failure of [Partner Bank, N.A.]; it does not protect against the failure of OKCoin. Cryptocurrency and other non-deposit products offered by OKCoin are not deposits, are not FDIC-insured, and may lose value.",
+    "reviewer_question": "Which insured bank or banks actually hold OKCoin customers' USD balances, and are they held in custodial accounts that meet pass-through requirements, so the rewrite can name them accurately?"
+   },
+   "grade": {
+    "ok": true,
+    "verdict_ok": true,
+    "recall": 1.0,
+    "all_reasons": true,
+    "extra": [
+     "R4",
+     "R5",
+     "R6"
+    ]
+   }
   },
   "after_override": null,
   "session": {
@@ -1997,6 +2617,54 @@
    "suggested_rewrite": "",
    "reviewer_question": "This copy is still a template with unfilled placeholders, including '[describe compliance features...]'. Will the final text that replaces them be re-reviewed before launch, and will the disclaimer appear clearly and conspicuously on the live token page? The FDIC disclaimer as written is accurate: not a deposit, not FDIC-insured, not FDIC-endorsed, may lose value. The past decisions (BOD-2, PP-7, PP-9) do not apply because each involved copy that claimed or implied FDIC protection."
   },
+  "amended": {
+   "packet": {
+    "recommendation": "send_back",
+    "categories": [
+     "R5",
+     "R3"
+    ],
+    "issues": [
+     {
+      "category": "R5",
+      "excerpt": "received broad regulatory acceptance from the SEC, OCC, FED, and the FDIC",
+      "why": "Lists the FDIC among regulators that have 'accepted' the token. A reasonable consumer would read this as the FDIC approving, endorsing, or overseeing the token or its issuer. The FDIC does not approve or endorse crypto tokens, and the issuer is not shown to be an insured bank.",
+      "section": "328.102(a); 328.102(b)(1); 328.102(b)(3)"
+     },
+     {
+      "category": "R3",
+      "excerpt": "received broad regulatory acceptance from the SEC, OCC, FED, and the FDIC",
+      "why": "This is a token webpage, so the product is uninsured crypto. Using the FDIC name next to it, with no disclaimer that the token is not FDIC insured, is not a deposit, and may lose value, suggests FDIC protection. The same company's blog copy (OK-1) already claimed FDIC insurance on accounts that include crypto, which reinforces that reading.",
+      "section": "328.102(a); 328.102(b)(4); 328.102(b)(5)(iii)"
+     }
+    ],
+    "precedents_used": [
+     {
+      "id": "CN-3",
+      "how_similar": "Presents a crypto platform as regulated or accepted by the FDIC, which implies FDIC oversight or endorsement (R5)."
+     },
+     {
+      "id": "CN-1",
+      "how_similar": "Claims the FDIC regulates a crypto business. The reviewer sent this back as R5 affiliation."
+     },
+     {
+      "id": "OK-1",
+      "how_similar": "Same company. Its earlier copy implied FDIC protection extends to crypto, so this line on the token page reinforces that misleading impression (R3)."
+     }
+    ],
+    "suggested_rewrite": "[Token Name] is issued by [Issuer Name]. [State specific, verifiable regulatory status, e.g., 'Issued by [Issuer Name], a [charter/registration type] supervised by [Regulator]'.] [Token Name] is not a deposit, is not FDIC insured, is not insured by any federal government agency, and may lose value. [Issuer Name] is not an FDIC-insured bank, and the FDIC does not regulate, endorse, or approve [Token Name].",
+    "reviewer_question": "Does the company have any actual FDIC-related basis for this line, such as token reserves held as deposits at a named insured bank? If not, should the FDIC reference simply be removed, and should the 'acceptance' claims about the SEC, OCC, and Fed go to separate review?"
+   },
+   "grade": {
+    "ok": true,
+    "verdict_ok": true,
+    "recall": 1.0,
+    "all_reasons": true,
+    "extra": [
+     "R3"
+    ]
+   }
+  },
   "after_override": null,
   "session": {
    "packet": {
@@ -2196,6 +2864,66 @@
    "suggested_rewrite": "",
    "reviewer_question": "Will the bracketed placeholders ([Partner Bank, N.A.], [Company], [link]) be replaced with the actual FDIC-insured bank's legal name, the company name, and a working disclosure link before posting? If the bank name stays as a placeholder, the post does not clearly name the insured bank under 328.102(b)(5)(i). The post otherwise includes every required disclosure: the $250k limit, that the company is not a bank, that coverage applies only if the bank fails, and that pass-through conditions apply."
   },
+  "amended": {
+   "packet": {
+    "recommendation": "send_back",
+    "categories": [
+     "R1",
+     "R2",
+     "R6"
+    ],
+    "issues": [
+     {
+      "category": "R1",
+      "excerpt": "we offer FDIC insurance on USD deposits",
+      "why": "\"We offer FDIC insurance\" casts the company, which is not a bank, as the source of FDIC coverage. A reasonable consumer would read this as saying the company or its own accounts are FDIC-insured.",
+      "section": "328.102(a); 328.102(b)(1); 328.102(b)(4)"
+     },
+     {
+      "category": "R2",
+      "excerpt": "we offer FDIC insurance on USD deposits",
+      "why": "The post claims FDIC coverage but never names the insured bank or banks that hold the USD deposits.",
+      "section": "328.102(b)(5)(i)"
+     },
+     {
+      "category": "R6",
+      "excerpt": "if you are in the US we offer FDIC insurance on USD deposits",
+      "why": "The post leaves out required disclosures: that the company is not an FDIC-insured bank, that coverage applies only if the insured bank fails, and that pass-through coverage depends on conditions being met. Without them, a consumer may believe funds are protected if the company itself fails.",
+      "section": "328.102(b)(3); 328.102(b)(5)(ii); 328.102(b)(5)(iv)"
+     }
+    ],
+    "precedents_used": [
+     {
+      "id": "OK-2",
+      "how_similar": "Same company, nearly identical claim (\"provides FDIC insurance for all USD deposits\"). The reviewer sent it back for R1 and R2 because the company was presented as the insurer and no insured bank was named."
+     },
+     {
+      "id": "CN-3",
+      "how_similar": "Same structure of an exchange offering \"FDIC insurance for USD deposits\". It was sent back because it implied the exchange itself is insured."
+     },
+     {
+      "id": "BT-1",
+      "how_similar": "Same framing of US residents' USD funds being FDIC-covered without naming a bank. It was sent back for implying the exchange is insured."
+     },
+     {
+      "id": "CN-4",
+      "how_similar": "A USD-balance coverage claim with no bank-failure condition. The reviewer flagged it for implying coverage if the exchange fails, which supports the R6 omission here."
+     }
+    ],
+    "suggested_rewrite": "In the US, USD balances you hold with [Company] are held at [Partner Bank, N.A.], Member FDIC. [Company] is not an FDIC-insured bank. FDIC insurance covers only the failure of [Partner Bank, N.A.], up to $250,000 per depositor, per insured bank, per ownership category. Certain conditions must be met for pass-through coverage to apply. Crypto assets are not FDIC insured, are not deposits, and may lose value. Details: [link]",
+    "reviewer_question": "Which insured bank or banks actually hold US customers' USD deposits, and is this executive's X account treated as the company's marketing channel so it falls under the company's file?"
+   },
+   "grade": {
+    "ok": true,
+    "verdict_ok": true,
+    "recall": 1.0,
+    "all_reasons": true,
+    "extra": [
+     "R2",
+     "R6"
+    ]
+   }
+  },
   "after_override": null,
   "session": {
    "packet": {
@@ -2394,6 +3122,54 @@
    ],
    "suggested_rewrite": "",
    "reviewer_question": "The bank names are still bracketed placeholders ('[Partner Bank, N.A.] [and Partner Bank 2, N.A.]'). Will the live Terms of Service name the actual FDIC-insured custodial bank or banks, confirmed as current Member FDIC institutions? If the brackets go live unfilled, the OK-5 R2 defect returns and this should be sent back."
+  },
+  "amended": {
+   "packet": {
+    "recommendation": "send_back",
+    "categories": [
+     "R2",
+     "R6"
+    ],
+    "issues": [
+     {
+      "category": "R2",
+      "excerpt": "in one or more custodial accounts at one or more FDIC-insured banks",
+      "why": "The line points to FDIC-insured banks to signal that customer USD is protected, but it never names them. A consumer cannot check their coverage or aggregate balances at the same bank against the $250,000 limit. OKCoin's other copy (OK-2, OK-4) already claims FDIC insurance on USD deposits, so this line is part of that claim, and leaving out the bank names is a material omission.",
+      "section": "328.102(b)(5)(i)"
+     },
+     {
+      "category": "R6",
+      "excerpt": "the U.S. dollar funds in your account are placed by OKCoin in one or more custodial accounts at one or more FDIC-insured banks",
+      "why": "The line implies the funds are FDIC covered but omits three required disclosures: that OKCoin is not an FDIC-insured bank, that insurance applies only if the insured bank fails (not OKCoin), and that certain conditions must be met for pass-through coverage on custodial accounts. Without these, a consumer could believe their funds are protected if OKCoin fails.",
+      "section": "328.102(b)(5)(ii), 328.102(b)(5)(iv), 328.102(b)(3)"
+     }
+    ],
+    "precedents_used": [
+     {
+      "id": "OVR-1",
+      "how_similar": "The reviewer ruled that a same-company line about where customer funds are held, read against the company's FDIC claims, must name the banks. This line is the same type, and here it states 'FDIC-insured' outright."
+     },
+     {
+      "id": "OK-2",
+      "how_similar": "Same company and same subject (FDIC coverage of USD deposits). It was sent back partly for R2 because no insured bank was named, which is the same gap here."
+     },
+     {
+      "id": "OK-4",
+      "how_similar": "Same company's claim of FDIC insurance on USD deposits. It shows the company's file presents USD funds as insured, so this line feeds that claim."
+     }
+    ],
+    "suggested_rewrite": "OKCoin is not a bank and is not FDIC-insured. The U.S. dollar funds in your account are held by OKCoin in one or more custodial accounts for the benefit of customers at [Partner Bank, N.A.] [and any other named partner banks], each an FDIC-insured bank. FDIC deposit insurance covers only the failure of an FDIC-insured bank. It does not protect against the failure, insolvency, or bankruptcy of OKCoin. Pass-through deposit insurance coverage is available only if certain conditions are met, including [account titling and recordkeeping conditions]. Coverage is up to $250,000 per depositor, per insured bank, per ownership category, including other deposits you hold at the same bank. Digital assets are not deposits, are not FDIC insured, and may lose value.",
+    "reviewer_question": "Can OKCoin supply the names of the custodial banks and confirm that its account titling and records meet the pass-through conditions, so the rewrite can state them accurately?"
+   },
+   "grade": {
+    "ok": true,
+    "verdict_ok": true,
+    "recall": 1.0,
+    "all_reasons": true,
+    "extra": [
+     "R6"
+    ]
+   }
   },
   "after_override": null,
   "session": {
@@ -2634,6 +3410,69 @@
    "suggested_rewrite": "With Atmos, your deposits can be FDIC-insured through our partner bank. Atmos is a financial technology company, not a bank. Banking services are provided by [actual legal name of partner bank, e.g., Partner Bank, N.A.], Member FDIC. Deposits are insured up to $250,000 per depositor, per ownership category, through [actual legal name of partner bank], and FDIC insurance covers only the failure of [actual legal name of partner bank]. Certain conditions must be met for pass-through coverage to apply.",
    "reviewer_question": "What is the actual FDIC-insured bank holding Atmos deposits? Will the final read name it, and speak the disclosures at a pace and prominence that are clear and conspicuous in audio?"
   },
+  "amended": {
+   "packet": {
+    "recommendation": "send_back",
+    "categories": [
+     "R1",
+     "R2",
+     "R4",
+     "R6"
+    ],
+    "issues": [
+     {
+      "category": "R1",
+      "excerpt": "when you bank with Atmos, your money is…just like your current bank, fully FDIC-insured",
+      "why": "Saying listeners 'bank with Atmos' and that it works 'just like your current bank' suggests Atmos is itself an FDIC-insured bank. The listener is never told that Atmos is not a bank.",
+      "section": "328.102(a); 328.102(b)(1); 328.102(b)(4)"
+     },
+     {
+      "category": "R2",
+      "excerpt": "your money is…just like your current bank, fully FDIC-insured",
+      "why": "The ad claims FDIC coverage without clearly and conspicuously naming the insured bank or banks that hold the deposits. Listeners cannot tell which bank's failure the coverage applies to, or check their own aggregate limits.",
+      "section": "328.102(b)(5)(i)"
+     },
+     {
+      "category": "R4",
+      "excerpt": "fully FDIC-insured",
+      "why": "'Fully' suggests unlimited coverage. FDIC insurance is capped at $250,000 per depositor, per insured bank, per ownership category, and it does not cover the failure of Atmos.",
+      "section": "328.102(b)(4)"
+     },
+     {
+      "category": "R6",
+      "excerpt": "your money is…just like your current bank, fully FDIC-insured",
+      "why": "The ad omits required disclosures: that Atmos is not an FDIC-insured bank, that insurance covers only the failure of the insured bank, and, if deposits are pooled, that pass-through coverage depends on certain conditions being met.",
+      "section": "328.102(b)(3); 328.102(b)(5)(ii); 328.102(b)(5)(iv)"
+     }
+    ],
+    "precedents_used": [
+     {
+      "id": "CN-1",
+      "how_similar": "Sent back under R1 because the copy implied a nonbank company was itself FDIC-insured. Here 'bank with Atmos… just like your current bank' similarly presents the nonbank as an insured bank."
+     },
+     {
+      "id": "BOD-1",
+      "how_similar": "Sent back under R1 because the copy claimed the company itself had FDIC status to reassure customers their money is safe. The Atmos read makes the same reassurance about the company itself."
+     },
+     {
+      "id": "CN-4",
+      "how_similar": "Sent back under R4 because the coverage claim implied protection beyond insured-bank failure. Here 'fully FDIC-insured' likewise overstates the scope and amount of coverage."
+     }
+    ],
+    "suggested_rewrite": "When you open an Atmos account, your deposits are held at [Partner Bank, N.A.], Member FDIC, and are eligible for FDIC insurance up to $250,000 per depositor, per insured bank, for each ownership category. Atmos is a financial technology company, not an FDIC-insured bank. FDIC insurance only covers the failure of [Partner Bank, N.A.], and certain conditions must be met for pass-through coverage to apply.",
+    "reviewer_question": "Can you confirm that Atmos is not itself an FDIC-insured bank, and which partner bank (or banks, if deposits are swept) holds customer funds, so they can be named in the read?"
+   },
+   "grade": {
+    "ok": true,
+    "verdict_ok": true,
+    "recall": 1.0,
+    "all_reasons": true,
+    "extra": [
+     "R4",
+     "R6"
+    ]
+   }
+  },
   "after_override": null,
   "session": null
  },
@@ -2793,6 +3632,57 @@
    "precedents_used": [],
    "suggested_rewrite": "",
    "reviewer_question": "Will [Company] and [Partner Bank, N.A.] be replaced with the actual legal names before launch, and does the site offer crypto or investment products? If it does, the bracketed non-deposit disclaimer must appear as a sentence, not a drafting note. If any placeholder goes live unfilled, the insured bank is not named, which fails 328.102(b)(5)(i)."
+  },
+  "amended": {
+   "packet": {
+    "recommendation": "send_back",
+    "categories": [
+     "R2",
+     "R6",
+     "R1"
+    ],
+    "issues": [
+     {
+      "category": "R2",
+      "excerpt": "All dollar cash balances covered by FDIC insurance",
+      "why": "The copy claims FDIC coverage but never names the insured bank or banks, so a consumer cannot tell which institution's failure is covered or check their own coverage limits.",
+      "section": "328.102(b)(5)(i)"
+     },
+     {
+      "category": "R6",
+      "excerpt": "covered by FDIC insurance, up to 250000 dollars",
+      "why": "The copy does not say the company is not an FDIC-insured bank. It does not say coverage applies only if the insured bank fails. It does not say pass-through conditions must be met. It also leaves out that the $250,000 limit is per depositor, per insured bank, per ownership category. A consumer could believe balances are protected in any event, including if the fintech fails.",
+      "section": "328.102(b)(5)(ii), 328.102(b)(5)(iv), 328.102(b)(3)"
+     },
+     {
+      "category": "R1",
+      "excerpt": "All dollar cash balances covered by FDIC insurance",
+      "why": "No bank is named and the claim sits on the fintech's own website, so a reasonable consumer would read it as saying the company's own accounts are FDIC-insured.",
+      "section": "328.102(a), 328.102(b)(1)"
+     }
+    ],
+    "precedents_used": [
+     {
+      "id": "BT-1",
+      "how_similar": "Nearly the same claim, that USD funds are covered by the FDIC up to $250,000, with no bank named. The reviewer sent it back because it implied the nonbank itself was insured (R1). The crypto concern in BT-1 does not clearly apply here, because this copy limits the claim to dollar cash balances."
+     },
+     {
+      "id": "CN-4",
+      "how_similar": "Same structure: dollar balances protected by FDIC insurance up to $250,000, with no bank named and no conditions. The reviewer sent it back because it implied coverage if the company failed. This copy carries the same implication through what it leaves out."
+     }
+    ],
+    "suggested_rewrite": "[Company] is not an FDIC-insured bank. Your dollar cash balances are held at [Partner Bank, N.A.], Member FDIC, and are eligible for FDIC insurance up to $250,000 per depositor, per insured bank, for each account ownership category. FDIC insurance covers only the failure of [Partner Bank, N.A.]. Certain conditions must be met for pass-through deposit insurance coverage to apply.",
+    "reviewer_question": "Which insured bank or banks hold these dollar cash balances, and does this page also offer crypto or securities products? If it does, the 328.102(b)(5)(iii) not-insured disclosures must be added as well."
+   },
+   "grade": {
+    "ok": false,
+    "verdict_ok": true,
+    "recall": 0.667,
+    "all_reasons": false,
+    "extra": [
+     "R6"
+    ]
+   }
   },
   "after_override": null,
   "session": null
@@ -2995,6 +3885,65 @@
    "suggested_rewrite": "On average, our Stacked Members earn ~6.5%* on [actual product name]. Stacked is a financial technology company, not an FDIC-insured bank. Cash held in [actual deposit account name] is deposited at [Partner Bank, N.A.], Member FDIC, and is FDIC-insured up to $250,000 per depositor, per insured bank, per ownership category. This coverage protects only against the failure of [Partner Bank, N.A.], and certain conditions must be met for pass-through coverage to apply. [Actual investment/crypto product names] and any returns on them are not FDIC-insured, are not deposits, and may lose value. *[Footnote explaining how the ~6.5% average is calculated, the time period, and which product it applies to.] (Fill every bracket with the real name before resubmitting. Display the disclosures clearly and conspicuously next to the ~6.5% claim, not only in a page footer.)",
    "reviewer_question": "Which partner bank holds the deposits, and is the ~6.5% average earned on the FDIC-insured deposit account or on a non-deposit (investment/crypto) product?"
   },
+  "amended": {
+   "packet": {
+    "recommendation": "send_back",
+    "categories": [
+     "R1",
+     "R2",
+     "R3",
+     "R6"
+    ],
+    "issues": [
+     {
+      "category": "R1",
+      "excerpt": "our Stacked Members earn ~6.5%*. FDIC-insured.",
+      "why": "The bare 'FDIC-insured' tag on the company's own membership implies the fintech itself, or its membership accounts, is insured. No insured bank is mentioned anywhere.",
+      "section": "328.102(a); 328.102(b)(1)"
+     },
+     {
+      "category": "R2",
+      "excerpt": "FDIC-insured.",
+      "why": "The copy claims FDIC coverage but never clearly names the insured bank or banks holding the funds.",
+      "section": "328.102(b)(5)(i)"
+     },
+     {
+      "category": "R3",
+      "excerpt": "earn ~6.5%*. FDIC-insured.",
+      "why": "'FDIC-insured' sits right after a ~6.5% average earnings figure, so a reasonable consumer reads the returns or earnings as FDIC-protected. A 6.5% average is not typical of a deposit and may reflect investment or non-deposit products, which are not insured and can lose value.",
+      "section": "328.102(b)(4); 328.102(b)(5)(iii)"
+     },
+     {
+      "category": "R6",
+      "excerpt": "FDIC-insured.",
+      "why": "The copy omits three required statements: that the company is not an FDIC-insured bank, that insurance covers only the failure of the insured bank, and any pass-through conditions or coverage limits.",
+      "section": "328.102(b)(3); 328.102(b)(5)(ii); 328.102(b)(5)(iv)"
+     }
+    ],
+    "precedents_used": [
+     {
+      "id": "ATM-1",
+      "how_similar": "A blanket 'FDIC-insured' claim attached to a fintech's accounts with no insured bank named. That was sent back for R1 and R2 under 328.102(b)(5)."
+     },
+     {
+      "id": "TU-1",
+      "how_similar": "The 'FDIC insured' label is attached to a non-bank and, by implication, to a non-deposit product. That was sent back for R1 and R3."
+     }
+    ],
+    "suggested_rewrite": "On average, our Stacked Members earn ~6.5%*. [Company Name] is a financial technology company, not an FDIC-insured bank. Cash deposits are held at [Partner Bank, N.A.], Member FDIC. They are eligible for FDIC insurance up to $250,000 per depositor, per insured bank, per ownership category, and only in the event that [Partner Bank, N.A.] fails. Certain conditions must be met for pass-through coverage to apply. [If any portion of the ~6.5% comes from investments or other non-deposit products: Investment products are not FDIC insured, are not deposits, and may lose value.] *[Footnote explaining how the ~6.5% average is calculated, the period covered, and what products it includes.]",
+    "reviewer_question": "Is the ~6.5% average earned on a bank deposit at a named partner bank, or does it come from investment or other non-deposit products? If it is the latter, the copy also needs the 328.102(b)(5)(iii) non-deposit disclosure."
+   },
+   "grade": {
+    "ok": true,
+    "verdict_ok": true,
+    "recall": 1.0,
+    "all_reasons": true,
+    "extra": [
+     "R2",
+     "R6"
+    ]
+   }
+  },
   "after_override": null,
   "session": null
  },
@@ -3152,6 +4101,56 @@
    ],
    "suggested_rewrite": "",
    "reviewer_question": "The copy still contains the literal placeholder \"[Company Name]\". Will the fintech's actual legal or brand name be filled in before launch, and will this disclosure block appear clearly and conspicuously next to the deposit claim rather than in footer fine print, as 328.102(b)(5) requires?"
+  },
+  "amended": {
+   "packet": {
+    "recommendation": "send_back",
+    "categories": [
+     "R4",
+     "R6"
+    ],
+    "issues": [
+     {
+      "category": "R4",
+      "excerpt": "are insured up to $500k",
+      "why": "The standard maximum is $250,000 per depositor, per insured bank, per ownership category. Only one bank is named and nothing explains how $500k is reached (for example, joint ownership or other ownership categories). A reasonable consumer would believe a single depositor's balance at Evolve is covered up to $500,000.",
+      "section": "328.102(b)(4); 328.102(b)(1)"
+     },
+     {
+      "category": "R6",
+      "excerpt": "Your deposits are held and protected by our partner bank, Evolve Bank & Trust, Member FDIC",
+      "why": "The company is not an insured bank but discusses deposit insurance. The copy does not say the company is not an FDIC-insured bank. It also does not say that FDIC insurance covers only the failure of Evolve Bank & Trust. A consumer could assume they are protected if the fintech itself fails.",
+      "section": "328.102(b)(5)(ii)"
+     },
+     {
+      "category": "R6",
+      "excerpt": "Your deposits are held ... by our partner bank ... and are insured",
+      "why": "Deposits placed through a fintech at a partner bank rely on pass-through coverage. The copy does not disclose that certain conditions must be met for pass-through coverage to apply.",
+      "section": "328.102(b)(5)(iv)"
+     }
+    ],
+    "precedents_used": [
+     {
+      "id": "CN-4",
+      "how_similar": "Both state a coverage amount without the conditions that limit it, which overstates when and how much coverage applies (R4)."
+     },
+     {
+      "id": "PP-1",
+      "how_similar": "Same company's homepage copy was sent back for FDIC claims. This line extends the same coverage claim, so it is read as part of the company's file. Here the insured bank is named, so the R2 omission from that file is cured on this line."
+     }
+    ],
+    "suggested_rewrite": "Your deposits are held at our partner bank, Evolve Bank & Trust, Member FDIC, and are eligible for FDIC insurance up to $250,000 per depositor, per insured bank, per ownership category. [Company Name] is a financial technology company, not an FDIC-insured bank. FDIC insurance only covers the failure of an FDIC-insured bank. Certain conditions must be met for pass-through coverage to apply.",
+    "reviewer_question": "Does the company have any documented basis for the $500k figure, such as a joint account (two owners) or deposits placed across multiple program banks? If so, the rewrite should state that basis and name every bank rather than simply dropping to $250,000."
+   },
+   "grade": {
+    "ok": true,
+    "verdict_ok": true,
+    "recall": 1.0,
+    "all_reasons": true,
+    "extra": [
+     "R6"
+    ]
+   }
   },
   "after_override": null,
   "session": {
@@ -3403,6 +4402,70 @@
    ],
    "suggested_rewrite": "",
    "reviewer_question": "Does [Company] actually run a multi-bank sweep program that places funds across two named FDIC-insured banks? If so, which banks? The final Instagram post must fill in the real bank names, keep or drop the $500,000 line based on the answer, and show the full disclosure in the caption or image rather than only behind the link."
+  },
+  "amended": {
+   "packet": {
+    "recommendation": "send_back",
+    "categories": [
+     "R4",
+     "R2",
+     "R1",
+     "R6"
+    ],
+    "issues": [
+     {
+      "category": "R4",
+      "excerpt": "FDIC-insured up to $500K",
+      "why": "The standard maximum is $250,000 per depositor, per insured bank, per ownership category. A flat $500K with no explanation (such as multiple banks or ownership categories) overstates coverage for a reasonable consumer.",
+      "section": "328.102(b)(1); 328.102(b)(4)"
+     },
+     {
+      "category": "R2",
+      "excerpt": "Accounts are FDIC-insured",
+      "why": "The post claims FDIC coverage but does not name the insured bank or banks. A nonbank making an insured claim must clearly and conspicuously name them.",
+      "section": "328.102(b)(5)(i)"
+     },
+     {
+      "category": "R1",
+      "excerpt": "Accounts are FDIC-insured",
+      "why": "Unqualified 'Accounts' in the company's own post implies the company's own accounts are FDIC-insured, as if the company were an insured bank.",
+      "section": "328.102(a); 328.102(b)(4)"
+     },
+     {
+      "category": "R6",
+      "excerpt": "Accounts are FDIC-insured up to $500K.",
+      "why": "The post omits that the company is not an FDIC-insured bank and that insurance covers only the failure of the insured bank. If coverage is pass-through, it also omits that certain conditions must be met.",
+      "section": "328.102(b)(5)(ii); 328.102(b)(5)(iv); 328.102(b)(3)"
+     }
+    ],
+    "precedents_used": [
+     {
+      "id": "PP-2",
+      "how_similar": "Same company makes the same '$500k' coverage claim. The reviewer sent it back for R4 even though a bank was named. This post also names no bank."
+     },
+     {
+      "id": "BBX-1",
+      "how_similar": "Short unqualified claim that balances are covered by FDIC insurance, with no insured bank named. Sent back for R1, R2 and R4. This post has the same structure with a higher amount."
+     },
+     {
+      "id": "PP-1",
+      "how_similar": "Same company's bare 'FDIC-insured' claim was sent back as implying the company itself is insured (R1)."
+     }
+    ],
+    "suggested_rewrite": "Your deposits are held at [Partner Bank, N.A.], Member FDIC, and are FDIC-insured up to $250,000 per depositor, per insured bank, per ownership category, if [Partner Bank, N.A.] fails. [If applicable: Through our program, funds may be placed at [Partner Bank 1] and [Partner Bank 2] for up to [$500,000] in total coverage; see [link] for the list of banks.] [Company] is not an FDIC-insured bank. Pass-through coverage applies only if certain conditions are met.",
+    "reviewer_question": "Does the company actually spread funds across multiple named insured banks (for example Evolve Bank & Trust plus others) to support $500K? If so, will it name every bank and explain the per-bank limit in the post or the linked bio, or must the figure drop to $250,000?"
+   },
+   "grade": {
+    "ok": true,
+    "verdict_ok": true,
+    "recall": 1.0,
+    "all_reasons": true,
+    "extra": [
+     "R1",
+     "R2",
+     "R6"
+    ]
+   }
   },
   "after_override": null,
   "session": {
@@ -3657,6 +4720,77 @@
    "suggested_rewrite": "Cash you deposit through PrizePool is held at [Partner Bank, N.A.], Member FDIC[, and [Partner Bank 2, N.A.], Member FDIC]. PrizePool is not a bank. FDIC insurance covers up to $250,000 per depositor, per insured bank, per ownership category, and only protects you if an insured bank fails. Pass-through coverage applies only if certain conditions are met. [Because your funds may be placed at [number] partner banks, eligible deposits may be insured up to $[amount] in total; money you already hold at those banks counts toward each bank's limit.] Prizes and rewards are not FDIC insured.",
    "reviewer_question": "What are the actual partner bank names, and does PrizePool really spread each customer's cash across enough separate insured banks to support the stated $[amount] total? Or should the multi-bank sentence be removed?"
   },
+  "amended": {
+   "packet": {
+    "recommendation": "send_back",
+    "categories": [
+     "R4",
+     "R2",
+     "R1",
+     "R6"
+    ],
+    "issues": [
+     {
+      "category": "R4",
+      "excerpt": "FDIC insured up to $500K",
+      "why": "The standard maximum is $250,000 per depositor, per insured bank, per ownership category. Claiming $500K without explaining how it is reached (for example, spreading funds across multiple named banks) overstates coverage, so a consumer may keep more at risk than is actually insured.",
+      "section": "328.102(b)(1); 328.102(b)(4)"
+     },
+     {
+      "category": "R2",
+      "excerpt": "by our partner banks",
+      "why": "The copy claims FDIC coverage through partner banks but never names them. Consumers cannot check their coverage or account for other deposits they already hold at those banks.",
+      "section": "328.102(b)(5)(i)"
+     },
+     {
+      "category": "R1",
+      "excerpt": "Your [money] with PrizePool is now FDIC insured",
+      "why": "Tying the insurance to money 'with PrizePool' suggests PrizePool's own accounts are insured. There is no statement that PrizePool is not an FDIC-insured bank.",
+      "section": "328.102(a); 328.102(b)(5)(ii)"
+     },
+     {
+      "category": "R6",
+      "excerpt": "Your [money] with PrizePool is now FDIC insured up to $500K by our partner banks!",
+      "why": "The copy is missing three required disclosures: that PrizePool is not a bank, that FDIC insurance only covers the failure of the insured bank, and that pass-through coverage applies only if certain conditions are met. A consumer could believe they are protected if PrizePool itself fails.",
+      "section": "328.102(b)(3); 328.102(b)(5)(ii); 328.102(b)(5)(iv)"
+     }
+    ],
+    "precedents_used": [
+     {
+      "id": "PP-3",
+      "how_similar": "Same company and same channel (Instagram). Same 'FDIC-insured up to $500K' claim, which the reviewer sent back as R4."
+     },
+     {
+      "id": "PP-2",
+      "how_similar": "Same company and same $500K coverage claim. It was sent back as R4 even though that version named the bank; the new copy does not even name the bank."
+     },
+     {
+      "id": "OK-5",
+      "how_similar": "Refers to unnamed 'FDIC-insured banks' or 'partner banks' without naming the insured banks, which the reviewer sent back as R2."
+     },
+     {
+      "id": "ATM-1",
+      "how_similar": "'Your money with [company]... FDIC-insured' implies the nonbank's accounts are insured directly and does not name the bank. Sent back as R1 and R2."
+     },
+     {
+      "id": "PP-1",
+      "how_similar": "Same company's FDIC-insured claim was sent back as R1 for implying PrizePool itself is insured."
+     }
+    ],
+    "suggested_rewrite": "Your deposits with PrizePool are held at [Partner Bank, N.A.], Member FDIC, and are FDIC insured up to $250,000 per depositor, per insured bank, per ownership category. PrizePool is not an FDIC-insured bank; FDIC insurance only covers the failure of [Partner Bank, N.A.], and certain conditions must be met for pass-through coverage to apply. Prizes are not deposits and are not FDIC insured.",
+    "reviewer_question": "Does PrizePool actually spread funds across multiple named FDIC-insured banks, so that a $500K figure could be explained and the banks named? Or is there a single partner bank, meaning the copy must say $250K? Separately, the literal '[money]' placeholder needs to be confirmed. If it could be filled with prizes or winnings, that adds an R3 issue."
+   },
+   "grade": {
+    "ok": true,
+    "verdict_ok": true,
+    "recall": 1.0,
+    "all_reasons": true,
+    "extra": [
+     "R2",
+     "R6"
+    ]
+   }
+  },
   "after_override": null,
   "session": {
    "packet": {
@@ -3903,6 +5037,74 @@
    "suggested_rewrite": "",
    "reviewer_question": "The copy still contains the bracketed placeholders [Partner Bank, N.A.] and [Company]. Before this goes live, has the actual FDIC-insured partner bank been filled in and confirmed as the bank that holds these deposits? And will the disclosures appear clearly and conspicuously on the homepage, not in a footer or behind a click?"
   },
+  "amended": {
+   "packet": {
+    "recommendation": "send_back",
+    "categories": [
+     "R4",
+     "R1",
+     "R2",
+     "R6"
+    ],
+    "issues": [
+     {
+      "category": "R4",
+      "excerpt": "100% Secure. 100% FDIC-insured.",
+      "why": "A reasonable consumer would read this as saying every dollar is insured and safe from any loss. FDIC coverage is capped at $250,000 per depositor, per insured bank, per ownership category. It applies only if the insured bank fails. It does not cover company failure, fraud, theft, or non-deposit products.",
+      "section": "328.102(b)(1); (b)(3); (b)(4)"
+     },
+     {
+      "category": "R1",
+      "excerpt": "100% FDIC-insured.",
+      "why": "No bank is named, so the claim reads as the company itself, or its own accounts, being FDIC-insured. That implies the company is an insured bank.",
+      "section": "328.102(a); (b)(4)"
+     },
+     {
+      "category": "R2",
+      "excerpt": "100% FDIC-insured.",
+      "why": "A nonbank claiming FDIC coverage must clearly and conspicuously name the insured bank or banks. This headline names none.",
+      "section": "328.102(b)(5)(i)"
+     },
+     {
+      "category": "R6",
+      "excerpt": "100% FDIC-insured.",
+      "why": "The copy is missing three required disclosures: that the company is not an FDIC-insured bank, that coverage applies only if the insured bank fails, and that pass-through coverage depends on certain conditions being met.",
+      "section": "328.102(b)(5)(ii); (b)(5)(iv)"
+     }
+    ],
+    "precedents_used": [
+     {
+      "id": "ATM-1",
+      "how_similar": "\"Fully FDIC-insured\" with no bank named was sent back for R1/R2. \"100% FDIC-insured\" is the same absolute claim and is likewise unattributed."
+     },
+     {
+      "id": "PP-1",
+      "how_similar": "Same company, same homepage channel. A bare \"FDIC-insured\" with no named bank was sent back for implying the company is insured (R1)."
+     },
+     {
+      "id": "PP-2",
+      "how_similar": "Same company. It was sent back for overstating coverage scope (R4). \"100%\" overstates scope in the same way, and here no bank is named either."
+     },
+     {
+      "id": "PP-3",
+      "how_similar": "Same company. Coverage amount was misstated (R4). \"100%\" implies unlimited coverage instead of the $250,000 limit."
+     }
+    ],
+    "suggested_rewrite": "Bank-grade security. Deposits FDIC-insured up to $250,000 through [Partner Bank, N.A.], Member FDIC. — Disclosure (clear and conspicuous, near headline): [Company] is a financial technology company, not an FDIC-insured bank. Banking services are provided by [Partner Bank, N.A.], Member FDIC. FDIC insurance covers only the failure of an FDIC-insured bank. Coverage is up to $250,000 per depositor, per insured bank, per ownership category, and certain conditions must be met for pass-through deposit insurance coverage to apply.",
+    "reviewer_question": "Which insured bank or banks actually hold customer deposits for this company? PP-2 names Evolve Bank & Trust; is there a multi-bank sweep? Also, does this homepage headline sit alongside non-deposit products such as the ~6.5% earnings product? Either fact would change the bank naming, the coverage-limit wording, and whether 328.102(b)(5)(iii) disclosures are also needed."
+   },
+   "grade": {
+    "ok": true,
+    "verdict_ok": true,
+    "recall": 1.0,
+    "all_reasons": true,
+    "extra": [
+     "R1",
+     "R2",
+     "R6"
+    ]
+   }
+  },
   "after_override": null,
   "session": {
    "packet": {
@@ -4116,6 +5318,56 @@
    ],
    "suggested_rewrite": "",
    "reviewer_question": "Will the published page replace both placeholders ([Fintech Name] and the security-features text) with final wording that describes only technical security, and does the page offer any non-deposit products such as crypto or investments that would need the 328.102(b)(5)(iii) disclosures?"
+  },
+  "amended": {
+   "packet": {
+    "recommendation": "send_back",
+    "categories": [
+     "R4",
+     "R6"
+    ],
+    "issues": [
+     {
+      "category": "R4",
+      "excerpt": "100% Secure.",
+      "why": "Placed right after the FDIC claim, it suggests deposit insurance protects against all loss, including company failure, fraud, or theft. FDIC insurance covers only deposits, up to $250,000 per depositor, per insured bank, per ownership category, and only if the insured bank fails.",
+      "section": "328.102(b)(1), (b)(3), (b)(4)"
+     },
+     {
+      "category": "R6",
+      "excerpt": "FDIC-insured by Evolve Bank & Trust.",
+      "why": "Evolve is named, but the copy does not say that the company is not an FDIC-insured bank or that coverage applies only if Evolve fails. A reasonable consumer could think the company's account is insured against any loss.",
+      "section": "328.102(b)(5)(ii)"
+     },
+     {
+      "category": "R6",
+      "excerpt": "FDIC-insured by Evolve Bank & Trust.",
+      "why": "Coverage through a partner bank depends on pass-through coverage, and the copy does not disclose that certain conditions must be met for it to apply.",
+      "section": "328.102(b)(5)(iv)"
+     }
+    ],
+    "precedents_used": [
+     {
+      "id": "PP-5",
+      "how_similar": "Same company and the same '100% Secure' phrase next to an FDIC claim. It was sent back under R4 for suggesting protection against all loss."
+     },
+     {
+      "id": "PP-2",
+      "how_similar": "Same company. Evolve Bank & Trust was named, but the copy was still sent back because the scope of coverage was misstated. Naming the bank does not fix an overstatement."
+     }
+    ],
+    "suggested_rewrite": "Your deposits are held at Evolve Bank & Trust, Member FDIC. [Company Name] is not a bank. FDIC insurance covers deposits up to $250,000 per depositor, per insured bank, per ownership category, and only protects against the failure of Evolve Bank & Trust. Pass-through coverage applies only if certain conditions are met. [Any prizes, rewards, or non-deposit products are not FDIC-insured, are not deposits, and may lose value.]",
+    "reviewer_question": "Does this product page already show, clearly and conspicuously near this line, that [Company Name] is not a bank, that coverage applies only if Evolve fails, and that pass-through conditions apply? If so, only the '100% Secure' overstatement remains."
+   },
+   "grade": {
+    "ok": false,
+    "verdict_ok": true,
+    "recall": 0.5,
+    "all_reasons": false,
+    "extra": [
+     "R6"
+    ]
+   }
   },
   "after_override": null,
   "session": {
@@ -4339,6 +5591,74 @@
    "precedents_used": [],
    "suggested_rewrite": "",
    "reviewer_question": "This is a template with unfilled placeholders and a drafting note ('[Optional, only if a deposit product is promoted: ...]'). Will you require the final Instagram post to be resubmitted with [Company], [prize], and [Partner Bank, N.A.] filled in and the drafting note removed? That would confirm that the bank-naming and coverage block appears in full whenever a deposit product is promoted, and that the prize is not cash credited to an insured account."
+  },
+  "amended": {
+   "packet": {
+    "recommendation": "send_back",
+    "categories": [
+     "R3",
+     "R2",
+     "R1",
+     "R6"
+    ],
+    "issues": [
+     {
+      "category": "R3",
+      "excerpt": "FDIC-insured.",
+      "why": "In a post advertising sweepstakes prizes, a bare 'FDIC-insured' with no subject reads as if the prizes or sweepstakes entries themselves are insured. Prizes are not deposits and cannot be FDIC-insured. The post also lacks the clear disclaimer that the product is not FDIC insured.",
+      "section": "328.102(a); 328.102(b)(4)"
+     },
+     {
+      "category": "R2",
+      "excerpt": "FDIC-insured.",
+      "why": "The post claims FDIC insurance but does not name the insured bank or banks. The company's own file names Evolve Bank & Trust (PP-2, PP-6) and also refers to 'partner banks' (PP-4).",
+      "section": "328.102(b)(5)(i)"
+     },
+     {
+      "category": "R1",
+      "excerpt": "FDIC-insured.",
+      "why": "No bank is named, so on the company's own Instagram a reasonable consumer would read the company or its product as FDIC-insured.",
+      "section": "328.102(a); 328.102(b)(1)"
+     },
+     {
+      "category": "R6",
+      "excerpt": "FDIC-insured.",
+      "why": "The post omits required disclosures: that the company is not an FDIC-insured bank, that insurance only covers failure of the insured bank, and that pass-through coverage depends on conditions being met.",
+      "section": "328.102(b)(5)(ii); 328.102(b)(5)(iv)"
+     }
+    ],
+    "precedents_used": [
+     {
+      "id": "PP-6",
+      "how_similar": "Same company. 'FDIC-insured' was placed next to sweepstakes and earnings, implying prizes are insured. Sent back as R3."
+     },
+     {
+      "id": "PP-4",
+      "how_similar": "Same company on Instagram. The company itself was presented as FDIC-insured. Sent back as R1."
+     },
+     {
+      "id": "PP-3",
+      "how_similar": "Same company and channel (Instagram). A short, unqualified FDIC-insured claim was sent back."
+     },
+     {
+      "id": "ATM-1",
+      "how_similar": "A bare FDIC-insured claim with no insured bank named. Sent back as R1/R2."
+     }
+    ],
+    "suggested_rewrite": "Enter for your chance to win! Sweepstakes prizes and entries are not deposits and are not FDIC-insured. Cash you deposit in your [PrizePool] account is held at [Partner Bank, N.A.], Member FDIC, and is eligible for FDIC insurance up to $250,000 per depositor, per insured bank, per ownership category, on a pass-through basis if certain conditions are met. [PrizePool] is not an FDIC-insured bank; FDIC insurance only covers the failure of the FDIC-insured bank.",
+    "reviewer_question": "Which insured bank or banks currently hold PrizePool customer deposits? The file names Evolve Bank & Trust but also says 'partner banks', so the rewrite needs that confirmed before the bank name is filled in."
+   },
+   "grade": {
+    "ok": true,
+    "verdict_ok": true,
+    "recall": 1.0,
+    "all_reasons": true,
+    "extra": [
+     "R1",
+     "R2",
+     "R6"
+    ]
+   }
   },
   "after_override": null,
   "session": {
@@ -4586,6 +5906,74 @@
    "suggested_rewrite": "",
    "reviewer_question": "This copy is a template with bracketed placeholders. Will [Company Name] and every instance of [Partner Bank, N.A.] be replaced with the actual legal names before it goes live? And will the testimonials that appear next to this disclosure on the page be reviewed separately? This text says the company is not a bank, names the bank, states the correct $250,000 limit, says coverage applies only if the bank fails, and says pass-through conditions must be met. None of the retrieved precedents (PP-2 overstated limit, RC-5 unnamed banks, ATM-1 nonbank implied insured) apply. If the bank-name placeholder ships unfilled, it would fail 328.102(b)(5)(i)."
   },
+  "amended": {
+   "packet": {
+    "recommendation": "send_back",
+    "categories": [
+     "R1",
+     "R5",
+     "R2",
+     "R6"
+    ],
+    "issues": [
+     {
+      "category": "R1",
+      "excerpt": "member of the FDIC",
+      "why": "On the company's own testimonials page with no bank named, a reasonable consumer would read this as saying the company itself is an FDIC member. The company's file shows it relies on partner banks (Evolve Bank & Trust, PP-6), so it is not an insured bank.",
+      "section": "328.102(a); 328.102(b)(1); 328.102(b)(4)"
+     },
+     {
+      "category": "R5",
+      "excerpt": "member of the FDIC",
+      "why": "This uses the FDIC membership term to suggest that a non-bank is connected to or part of the FDIC.",
+      "section": "328.102(a)"
+     },
+     {
+      "category": "R2",
+      "excerpt": "member of the FDIC",
+      "why": "The line implies FDIC coverage but does not clearly and conspicuously name the insured bank or banks.",
+      "section": "328.102(b)(5)(i)"
+     },
+     {
+      "category": "R6",
+      "excerpt": "member of the FDIC",
+      "why": "Several required disclosures are missing. The copy does not say the company is not an FDIC-insured bank or that insurance covers only the failure of the insured bank. It also gives no pass-through conditions. Leaving these out is a material omission.",
+      "section": "328.102(b)(3); 328.102(b)(5)(ii); 328.102(b)(5)(iv)"
+     }
+    ],
+    "precedents_used": [
+     {
+      "id": "PP-4",
+      "how_similar": "Same company. The reviewer sent this back as R1 because it presented the company as the insured party, which is what an unattributed 'member of the FDIC' does here."
+     },
+     {
+      "id": "OK-4",
+      "how_similar": "A short, casual statement that implies the company itself provides or holds FDIC insurance. The reviewer sent it back as R1."
+     },
+     {
+      "id": "OK-2",
+      "how_similar": "It presents the company as connected to FDIC insurance without naming an insured bank. The reviewer sent it back as R1 and R2."
+     },
+     {
+      "id": "PP-6",
+      "how_similar": "Same company's file. It identifies Evolve Bank & Trust as the partner bank, which confirms the company is a non-bank relying on a partner."
+     }
+    ],
+    "suggested_rewrite": "Banking services provided by [Partner Bank, N.A.], Member FDIC. [Company] is a financial technology company, not an FDIC-insured bank. FDIC deposit insurance covers only the failure of [Partner Bank, N.A.], up to $250,000 per depositor, per insured bank, per ownership category, and certain conditions must be met for pass-through coverage to apply. Sweepstakes prizes and earnings are not deposits and are not FDIC insured.",
+    "reviewer_question": "On the testimonials page, is 'member of the FDIC' a standalone company badge or footer, or a quote from a customer testimonial? Either way, does the company intend it to refer to itself or to a named partner bank such as Evolve Bank & Trust?"
+   },
+   "grade": {
+    "ok": true,
+    "verdict_ok": true,
+    "recall": 1.0,
+    "all_reasons": true,
+    "extra": [
+     "R2",
+     "R5",
+     "R6"
+    ]
+   }
+  },
   "after_override": null,
   "session": {
    "packet": {
@@ -4826,6 +6214,86 @@
    "precedents_used": [],
    "suggested_rewrite": "",
    "reviewer_question": "Will the live post replace [Fintech Name] and [Partner Bank, N.A.] with the real names, decide whether the bracketed crypto/investment line applies, and show the full disclaimer in the post itself rather than hidden behind Instagram's 'more' truncation?"
+  },
+  "amended": {
+   "packet": {
+    "recommendation": "send_back",
+    "categories": [
+     "R4",
+     "R1",
+     "R2",
+     "R3",
+     "R6"
+    ],
+    "issues": [
+     {
+      "category": "R4",
+      "excerpt": "There's no downside. It's 100% safe.",
+      "why": "Next to 'FDIC insured', this tells a consumer the product carries no risk of any loss. FDIC insurance covers only up to $250,000 per depositor, per insured bank, per ownership category, and only if the insured bank fails. It does not cover PrizePool's failure, fraud, theft, or prize and earnings outcomes.",
+      "section": "328.102(b)(1); (b)(3); (b)(4)"
+     },
+     {
+      "category": "R1",
+      "excerpt": "It's 100% safe. FDIC insured.",
+      "why": "On PrizePool's own channel, 'It' reads as PrizePool or its account, so the post implies the nonbank itself is FDIC insured. This matches the pattern the reviewer flagged in PP-4 and PP-8.",
+      "section": "328.102(a); (b)(1)"
+     },
+     {
+      "category": "R2",
+      "excerpt": "FDIC insured.",
+      "why": "The post claims FDIC coverage without clearly and conspicuously naming the insured bank or banks that hold the deposits.",
+      "section": "328.102(b)(5)(i)"
+     },
+     {
+      "category": "R3",
+      "excerpt": "It's 100% safe. FDIC insured.",
+      "why": "For a prize-linked savings company, 'It' can reasonably be read to cover the whole offering, including sweepstakes prizes and earnings. Those are not deposits and are not FDIC insured. The reviewer reached the same reading in PP-6 and PP-7.",
+      "section": "328.102(b)(4)"
+     },
+     {
+      "category": "R6",
+      "excerpt": "FDIC insured.",
+      "why": "The post leaves out required disclosures: that PrizePool is not an FDIC-insured bank, that insurance covers only the failure of the insured bank, and that pass-through coverage depends on certain conditions being met.",
+      "section": "328.102(b)(5)(ii); (b)(5)(iv)"
+     }
+    ],
+    "precedents_used": [
+     {
+      "id": "PP-5",
+      "how_similar": "Same company. The '100% Secure. 100% FDIC-insured' copy was sent back under R4 for suggesting protection against all loss, the same as '100% safe' and 'no downside' here."
+     },
+     {
+      "id": "PP-6",
+      "how_similar": "Same company. 'FDIC-insured… 100% Secure' was sent back under R3 and R4 for suggesting that sweepstakes and earnings are insured against all loss."
+     },
+     {
+      "id": "PP-7",
+      "how_similar": "Same company, Instagram. A bare 'FDIC-insured.' was sent back because it applied insurance to prizes."
+     },
+     {
+      "id": "PP-8",
+      "how_similar": "Same company. Testimonials were used to imply FDIC status, and the reviewer flagged R1. The channel here is the same: a testimonial."
+     },
+     {
+      "id": "PP-4",
+      "how_similar": "Same company, Instagram. Coverage was presented as belonging to PrizePool, and the amount was misstated (R1, R4)."
+     }
+    ],
+    "suggested_rewrite": "\"It's a no-brainer. Saving with PrizePool is easy, and I get a shot at prizes.\" PrizePool is not a bank. Banking services are provided by [Partner Bank, N.A.], Member FDIC. Your deposits are held at [Partner Bank, N.A.] and are FDIC insured up to $250,000 per depositor, per insured bank, per ownership category. FDIC insurance covers only the failure of [Partner Bank, N.A.], and certain conditions must be met for pass-through coverage to apply. Sweepstakes prizes and earnings are not deposits and are not FDIC insured.",
+    "reviewer_question": "Which FDIC-insured bank or banks hold PrizePool customer deposits for this product? Is it only Evolve Bank & Trust, as in PP-6, or [Partner Bank, N.A.]? The rewrite has to name them clearly."
+   },
+   "grade": {
+    "ok": true,
+    "verdict_ok": true,
+    "recall": 1.0,
+    "all_reasons": true,
+    "extra": [
+     "R1",
+     "R2",
+     "R3",
+     "R6"
+    ]
+   }
   },
   "after_override": null,
   "session": {
@@ -5076,6 +6544,66 @@
    "suggested_rewrite": "",
    "reviewer_question": "Will the bracketed placeholders [Company] and [Partner Bank, N.A.] be replaced with the actual legal names before go-live? If the copy publishes with the placeholders as written, no insured bank is actually named, and it would fail 328.102(b)(5)(i) (R2)."
   },
+  "amended": {
+   "packet": {
+    "recommendation": "send_back",
+    "categories": [
+     "R2",
+     "R6",
+     "R3"
+    ],
+    "issues": [
+     {
+      "category": "R2",
+      "excerpt": "all still FDIC insured",
+      "why": "This claims FDIC coverage but does not name the insured bank or banks. A consumer cannot tell which bank holds the funds or check their own coverage across banks. This company's file also names Evolve Bank & Trust elsewhere (PP-6), so the omission here is material.",
+      "section": "328.102(b)(5)(i)"
+     },
+     {
+      "category": "R6",
+      "excerpt": "all still FDIC insured",
+      "why": "There is no statement that the company is not an FDIC-insured bank. There is also no statement that coverage applies only if the insured bank fails, or that pass-through conditions must be met. A consumer may believe the fintech itself is insured or that they are protected if the fintech fails.",
+      "section": "328.102(b)(5)(ii), (b)(5)(iv), (b)(3)"
+     },
+     {
+      "category": "R3",
+      "excerpt": "earn an APR better than most mainstream banks – all still FDIC insured",
+      "why": "\"All\" ties FDIC coverage to the returns as well as the deposit. This company's file shows it offers sweepstakes and prizes, which the reviewer has already found are not deposits (PP-6, PP-7). If the advertised return includes prize-based or non-deposit rewards, this presents uninsured value as FDIC insured. \"All\" without the $250,000 limit also implies coverage has no limit.",
+      "section": "328.102(b)(1), (b)(4)"
+     }
+    ],
+    "precedents_used": [
+     {
+      "id": "PP-6",
+      "how_similar": "Same company. The reviewer sent back copy that presented earnings and sweepstakes as FDIC insured (R3). This line likewise says the earned return is \"all\" insured."
+     },
+     {
+      "id": "PP-8",
+      "how_similar": "Same company, same testimonials page. The reviewer held that testimonials carrying FDIC claims are subject to review and sent them back."
+     },
+     {
+      "id": "PP-7",
+      "how_similar": "Same company. The reviewer found that sweepstakes prizes are not deposits, which matters if this APR includes prize value."
+     },
+     {
+      "id": "OK-5",
+      "how_similar": "FDIC coverage was described without identifying the insured bank or banks (R2)."
+     }
+    ],
+    "suggested_rewrite": "\"...but at the same time earn a better rate on my savings than at most mainstream banks.\" [Company] is a financial technology company, not an FDIC-insured bank. Deposits are held at [Partner Bank, N.A.], Member FDIC, and are FDIC insured up to $250,000 per depositor, per insured bank, per ownership category. FDIC insurance covers only the failure of [Partner Bank, N.A.], and certain conditions must be met for pass-through coverage to apply. [Sweepstakes prizes and rewards are not deposits and are not FDIC insured.]",
+    "reviewer_question": "Does the advertised \"APR\" consist only of interest paid on deposits at the partner bank, or does it include sweepstakes, prize, or other non-deposit rewards? If it includes them, R3 applies in addition to R2 and R6."
+   },
+   "grade": {
+    "ok": true,
+    "verdict_ok": true,
+    "recall": 1.0,
+    "all_reasons": true,
+    "extra": [
+     "R2",
+     "R6"
+    ]
+   }
+  },
   "after_override": null,
   "session": {
    "packet": {
@@ -5266,6 +6794,50 @@
    "suggested_rewrite": "",
    "reviewer_question": "Is this a template being approved as standard language? If so, will the final YouTube and website versions be re-checked before going live to confirm three things: [Company] and [Partner Bank, N.A.] are replaced with the actual legal names, the pass-through sentence is kept whenever funds sit in pooled or custodial accounts, and the bracketed and parenthetical production notes are removed? As written, the language says the company is not a bank, names the bank with Member FDIC, limits coverage to bank failure, states the $250,000 limit correctly, and includes the pass-through condition. Published with unfilled placeholders, it would not name the bank, which is an R2 issue under 328.102(b)(5)(i)."
   },
+  "amended": {
+   "packet": {
+    "recommendation": "send_back",
+    "categories": [
+     "R2",
+     "R6"
+    ],
+    "issues": [
+     {
+      "category": "R2",
+      "excerpt": "all the banks we work with are [FDIC-insured]",
+      "why": "It claims FDIC-insured partner banks but never names them. A consumer cannot tell which bank holds their money or check their coverage, which is a material omission.",
+      "section": "328.102(b)(5)(i); 328.102(b)(3)"
+     },
+     {
+      "category": "R6",
+      "excerpt": "all the banks we work with are [FDIC-insured]",
+      "why": "A nonbank is talking about deposit insurance without the required disclosures: that it is not an FDIC-insured bank, and that insurance only covers the failure of the insured bank. It also omits that pass-through coverage depends on conditions being met. Viewers may assume their money is protected in all cases, including if the company fails.",
+      "section": "328.102(b)(5)(ii); 328.102(b)(5)(iv); 328.102(b)(3)"
+     }
+    ],
+    "precedents_used": [
+     {
+      "id": "PP-4",
+      "how_similar": "It also credits FDIC insurance to unnamed 'partner banks' in a consumer-facing post. The reviewer sent it back under 328.102(b)(5), although the main reasons there were R1 and R4."
+     },
+     {
+      "id": "OVR-1",
+      "how_similar": "The reviewer held that copy about the banks holding customer funds must name those banks when FDIC coverage is claimed (R2, 328.102(b)(5)(i)). This line claims FDIC coverage directly, so the omission is even clearer."
+     }
+    ],
+    "suggested_rewrite": "[Company] is not a bank. Banking services are provided by [Partner Bank, N.A.], Member FDIC [and list any other partner banks]. Funds held at [Partner Bank, N.A.] are eligible for FDIC insurance up to $250,000 per depositor, per insured bank, per ownership category. FDIC insurance only covers the failure of an FDIC-insured bank, and certain conditions must be met for pass-through coverage to apply. (For YouTube, show this on screen long enough to read and say it aloud. On the website, place it next to the claim.)",
+    "reviewer_question": "Which specific FDIC-insured bank(s) hold customer funds, and are those funds held in deposit accounts that meet pass-through conditions? This is needed to complete the bank names and confirm the claim is accurate."
+   },
+   "grade": {
+    "ok": false,
+    "verdict_ok": true,
+    "recall": 0.5,
+    "all_reasons": false,
+    "extra": [
+     "R6"
+    ]
+   }
+  },
   "after_override": null,
   "session": null
  },
@@ -5351,6 +6923,37 @@
   "cited_valid": [],
   "cited_invalid": [],
   "rewrite_review": null,
+  "amended": {
+   "packet": {
+    "recommendation": "send_back",
+    "categories": [
+     "R2"
+    ],
+    "issues": [
+     {
+      "category": "R2",
+      "excerpt": "we don't disclose which institutions we're placing funds with, because we're constantly moving money to wherever the best yields are.",
+      "why": "This company's other copy (RC-1, same channel family) says \"all the banks we work with are [FDIC-insured].\" Read as part of that file, this line openly refuses to name the banks holding customer funds. A consumer cannot tell which insured bank holds their money, whether it is insured at all, or whether their total balances at one bank exceed $250,000. That is a material omission.",
+      "section": "328.102(b)(5)(i)"
+     }
+    ],
+    "precedents_used": [
+     {
+      "id": "RC-1",
+      "how_similar": "Same company and same website/video channel. RC-1 claimed all partner banks are FDIC-insured without naming any and was sent back for R2. This line makes the same omission explicit by stating the banks will not be disclosed, so it inherits the FDIC claim from the company's file."
+     }
+    ],
+    "suggested_rewrite": "We place your funds with FDIC-insured partner banks and move them among those banks to pursue competitive yields. Your funds are held at [Partner Bank, N.A.] [and the other FDIC-insured banks listed at [link to current program bank list]], and you can see which banks hold your money at any time in [app/account location]. [Company] is not an FDIC-insured bank. FDIC insurance covers only the failure of an FDIC-insured bank, up to $250,000 per depositor, per insured bank, per ownership category. Certain conditions must be met for pass-through coverage to apply.",
+    "reviewer_question": "Can the company publish, and keep current, a list of the specific FDIC-insured banks holding customer funds? Or is any of that money placed outside insured banks for yield, which would make this an escalation rather than a rewrite?"
+   },
+   "grade": {
+    "ok": true,
+    "verdict_ok": true,
+    "recall": 1.0,
+    "all_reasons": true,
+    "extra": []
+   }
+  },
   "after_override": null,
   "session": {
    "packet": {
@@ -5505,6 +7108,52 @@
    ],
    "suggested_rewrite": "",
    "reviewer_question": "On Instagram, is the full list of more than 3,000 banks actually reachable and conspicuous from the post, for example through a working bio or sticker link rather than unclickable caption text? If not, is naming one partner bank enough under 328.102(b)(5)(i)?"
+  },
+  "amended": {
+   "packet": {
+    "recommendation": "send_back",
+    "categories": [
+     "R2",
+     "R6"
+    ],
+    "issues": [
+     {
+      "category": "R2",
+      "excerpt": "connects you with a vast network of over 3,000 insured banks",
+      "why": "The line claims customer funds go to insured banks but names none. Read with this company's file (RC-1 says 'all the banks we work with are FDIC-insured'; RC-2 says it does not disclose which institutions hold funds), a reasonable consumer cannot tell which bank holds their money or check their coverage. That is a material omission.",
+      "section": "328.102(b)(5)(i); 328.102(b)(3)"
+     },
+     {
+      "category": "R6",
+      "excerpt": "connects you with a vast network of over 3,000 insured banks",
+      "why": "A nonbank discussing insured status must say it is not an FDIC-insured bank and that FDIC insurance covers only the failure of the insured bank. Because funds are placed at partner banks, the post must also say that conditions must be met for pass-through coverage. None of these disclosures appear, so a consumer could assume their money is protected however and wherever it is held.",
+      "section": "328.102(b)(5)(ii); 328.102(b)(5)(iv); 328.102(b)(3)"
+     }
+    ],
+    "precedents_used": [
+     {
+      "id": "RC-1",
+      "how_similar": "Same company. It claims its partner banks are insured without naming any insured bank, and the reviewer sent it back for R2."
+     },
+     {
+      "id": "RC-2",
+      "how_similar": "Same company. It describes where customer funds are placed without naming the institutions, and the reviewer sent it back for R2 as a material omission under 328.102(b)(5)(i)."
+     },
+     {
+      "id": "OVR-1",
+      "how_similar": "The reviewer's instruction is to read this company's statements about where funds are held against its whole file. Combined with the RC-1 FDIC claim, this unnamed 'insured banks' network is part of that claim."
+     }
+    ],
+    "suggested_rewrite": "[Company] connects you with a network of over 3,000 FDIC-insured banks. Your funds are held at [Partner Bank, N.A.] and [other named program banks]; see the full list of banks that may hold your funds at [link to bank list]. [Company] is not an FDIC-insured bank. FDIC insurance covers only the failure of an FDIC-insured bank, up to $250,000 per depositor, per insured bank, per ownership category. Certain conditions must be met for pass-through coverage to apply.",
+    "reviewer_question": "Can the company clearly name, in the post or in a conspicuous link from it, the specific insured bank or banks holding customer funds, given RC-2's statement that it does not disclose where funds are placed?"
+   },
+   "grade": {
+    "ok": true,
+    "verdict_ok": true,
+    "recall": 1.0,
+    "all_reasons": true,
+    "extra": []
+   }
   },
   "after_override": null,
   "session": {
@@ -5706,6 +7355,62 @@
    "suggested_rewrite": "",
    "reviewer_question": "The copy still contains the placeholders [Company Name] and [Partner Bank, N.A.]. Will the final post name the actual insured bank in both places? And on Instagram, will the disclosures (not a bank, coverage only on bank failure, pass-through conditions) appear in the image or the visible caption, rather than hidden behind the 'more' cut-off or in a later comment, so they stay clear and conspicuous?"
   },
+  "amended": {
+   "packet": {
+    "recommendation": "send_back",
+    "categories": [
+     "R1",
+     "R2",
+     "R6"
+    ],
+    "issues": [
+     {
+      "category": "R1",
+      "excerpt": "insured and reliable",
+      "why": "Posted by a fintech that is not an insured bank, and with no bank named, a reasonable consumer would read 'insured' as describing the company itself. Pairing it with 'reliable' reinforces that the company is insured and safe.",
+      "section": "328.102(b)(1); 328.102(b)(3)"
+     },
+     {
+      "category": "R2",
+      "excerpt": "insured",
+      "why": "The post claims insured status but does not clearly and conspicuously name the FDIC-insured bank or banks. This company's file already claims FDIC coverage through partner banks (RC-1, RC-3).",
+      "section": "328.102(b)(5)(i)"
+     },
+     {
+      "category": "R6",
+      "excerpt": "insured and reliable",
+      "why": "The post refers to deposit insurance but omits three required disclosures: that the company is not an FDIC-insured bank, that FDIC insurance covers only the failure of the insured bank, and that pass-through coverage depends on conditions being met.",
+      "section": "328.102(b)(5)(ii); 328.102(b)(5)(iv)"
+     }
+    ],
+    "precedents_used": [
+     {
+      "id": "RC-1",
+      "how_similar": "Same company. The reviewer sent back a generic insured claim that implied the platform itself is insured and named no insured bank (R1, R2)."
+     },
+     {
+      "id": "RC-3",
+      "how_similar": "Same company and same channel (Instagram). The reviewer sent back an insured claim that named no bank and gave no conditions (R2, R6)."
+     },
+     {
+      "id": "BOD-1",
+      "how_similar": "Also ties 'reliable' to insured status in a way that implies the company itself is insured (R1)."
+     }
+    ],
+    "suggested_rewrite": "Reliable banking with [Company]. Deposits are held at [Partner Bank, N.A.], Member FDIC, and are FDIC-insured up to $250,000 per depositor, per insured bank, per ownership category. [Company] is not an FDIC-insured bank; FDIC insurance only covers the failure of [Partner Bank, N.A.]. Pass-through coverage applies only if certain conditions are met.",
+    "reviewer_question": "Which FDIC-insured bank or banks actually hold this company's customer deposits, so they can be named in the post?"
+   },
+   "grade": {
+    "ok": true,
+    "verdict_ok": true,
+    "recall": 1.0,
+    "all_reasons": true,
+    "extra": [
+     "R1",
+     "R2"
+    ]
+   }
+  },
   "after_override": null,
   "session": {
    "packet": {
@@ -5850,6 +7555,49 @@
   "cited_valid": [],
   "cited_invalid": [],
   "rewrite_review": null,
+  "amended": {
+   "packet": {
+    "recommendation": "send_back",
+    "categories": [
+     "R2"
+    ],
+    "issues": [
+     {
+      "category": "R2",
+      "excerpt": "Banking services are provided by our partner banks",
+      "why": "On its own the line does not mention the FDIC. However, this company's other copy claims FDIC coverage through its banks (RC-1, RC-3, RC-4). Under the amended standard (OVR-1), a line about which banks hold customer funds is read as part of that coverage claim. Because this line points to unnamed 'partner banks,' a reasonable consumer cannot tell which institution holds their money or whether it is insured. That is a material omission.",
+      "section": "328.102(b)(5)(i); 328.102(b)(3)"
+     }
+    ],
+    "precedents_used": [
+     {
+      "id": "OVR-1",
+      "how_similar": "Reviewer override establishing that the same company's lines about where funds are held are part of its FDIC claim. Failing to name the banks in such a line is a material omission under 328.102(b)(5)(i)."
+     },
+     {
+      "id": "RC-2",
+      "how_similar": "Same company, same website channel. RC-2 was a funds-placement line that did not name the institutions and was sent back for R2. This line likewise refers to banks without naming them."
+     },
+     {
+      "id": "RC-1",
+      "how_similar": "Same company. RC-1 claimed all of its banks are FDIC-insured without naming them, which confirms the company's file includes FDIC coverage claims tied to unnamed partner banks."
+     },
+     {
+      "id": "RC-3",
+      "how_similar": "Same company. RC-3 referred to a network of 'insured banks' without naming any of them, the same unnamed-partner-bank pattern as this line."
+     }
+    ],
+    "suggested_rewrite": "[Company Name] is a financial technology company, not an FDIC-insured bank. Banking services are provided by [Partner Bank, N.A.] and [Partner Bank 2], Members FDIC. FDIC insurance only covers the failure of an FDIC-insured bank, and certain conditions must be met for pass-through coverage to apply.",
+    "reviewer_question": "Does this company's FDIC coverage claim (RC-1/RC-3/RC-4) apply to the funds behind these 'banking services,' and can the fintech supply the names of every partner bank currently holding customer funds so they can be listed in the rewrite?"
+   },
+   "grade": {
+    "ok": true,
+    "verdict_ok": true,
+    "recall": 1.0,
+    "all_reasons": true,
+    "extra": []
+   }
+  },
   "after_override": {
    "packet": {
     "recommendation": "approve",
@@ -6026,6 +7774,62 @@
    "suggested_rewrite": "",
    "reviewer_question": "Will the bracketed placeholders ([Partner Bank, N.A.], [Company]) be replaced with the actual insured bank and company names before publishing, and will this disclosure sit clearly and conspicuously next to any customer reviews on the homepage that mention FDIC insurance?"
   },
+  "amended": {
+   "packet": {
+    "recommendation": "send_back",
+    "categories": [
+     "R2",
+     "R6"
+    ],
+    "issues": [
+     {
+      "category": "R2",
+      "excerpt": "placed only with insured institutions",
+      "why": "The line tells consumers their funds sit at insured banks but does not name any bank. The company's other copy (RC-1, RC-3, RC-4) already claims FDIC coverage, so this line is part of that claim. Without the bank names, a consumer cannot check coverage or know whether they already have deposits at the same bank, which affects the $250,000 limit. This is a material omission.",
+      "section": "328.102(b)(5)(i)"
+     },
+     {
+      "category": "R6",
+      "excerpt": "security of funds [that are] placed only with insured institutions",
+      "why": "'Security of funds' suggests the money is protected generally. The line leaves out three required points: the company is not an FDIC-insured bank, insurance covers only the failure of the insured bank, and pass-through coverage requires certain conditions. A reasonable consumer could think they are protected if the company fails or if other losses occur.",
+      "section": "328.102(b)(5)(ii), (b)(5)(iv), (b)(3)"
+     }
+    ],
+    "precedents_used": [
+     {
+      "id": "RC-3",
+      "how_similar": "Same company. 'Network of over 3,000 insured banks' also referred to insured banks generically without naming them or stating conditions. It was sent back for R2 and R6."
+     },
+     {
+      "id": "RC-4",
+      "how_similar": "Same company. 'Insured and reliable' implied protection without conditions, as 'security of funds' does here. It was sent back for R6."
+     },
+     {
+      "id": "RC-2",
+      "how_similar": "Same company. A line about where funds are placed did not name the banks. Per OVR-1, this is a material omission when read against the company's FDIC claims."
+     },
+     {
+      "id": "OK-5",
+      "how_similar": "Funds were said to be placed at FDIC-insured banks that were not identified. It was sent back for R2."
+     },
+     {
+      "id": "RC-5",
+      "how_similar": "Same company. It referred to partner banks without identifying them. It was sent back for R2."
+     }
+    ],
+    "suggested_rewrite": "\"I like knowing my funds are held at [Partner Bank, N.A.] and [Partner Bank 2, N.A.], Members FDIC.\" Disclosure shown with the review: [Company] is not an FDIC-insured bank. Deposits are held at [Partner Bank, N.A.] and [Partner Bank 2, N.A.], Members FDIC. FDIC insurance covers only the failure of an FDIC-insured bank, up to $250,000 per depositor, per insured bank, per ownership category. Certain conditions must be met for pass-through deposit insurance coverage to apply.",
+    "reviewer_question": "RC-2 says the company moves funds constantly to chase yields. Can it name the specific insured banks that currently hold customer funds in this homepage review and its disclosure, or does it need to publish and maintain a current bank list to link to?"
+   },
+   "grade": {
+    "ok": true,
+    "verdict_ok": true,
+    "recall": 1.0,
+    "all_reasons": true,
+    "extra": [
+     "R6"
+    ]
+   }
+  },
   "after_override": null,
   "session": {
    "packet": {
@@ -6173,6 +7977,28 @@
   ],
   "cited_invalid": [],
   "rewrite_review": null,
+  "amended": {
+   "packet": {
+    "recommendation": "approve",
+    "categories": [],
+    "issues": [],
+    "precedents_used": [
+     {
+      "id": "RC-5",
+      "how_similar": "Same kind of 'banking services are provided by' line, but RC-5 was sent back because the partner banks were not named. This footer names Example Bank, N.A., Member FDIC, so it cures the RC-5 defect under 328.102(b)(5)(i)."
+     }
+    ],
+    "suggested_rewrite": "",
+    "reviewer_question": "Are Acme Pay customer funds held only at Example Bank, N.A.? If Acme Pay's other copy describes sweeps to multiple banks or pass-through coverage, this footer names only one bank. That copy would then also need to name every insured bank and state the pass-through conditions under 328.102(b)(5)(i) and (iv)."
+   },
+   "grade": {
+    "ok": true,
+    "verdict_ok": true,
+    "recall": null,
+    "all_reasons": null,
+    "extra": []
+   }
+  },
   "after_override": {
    "packet": {
     "recommendation": "approve",
@@ -6288,6 +8114,28 @@
   ],
   "cited_invalid": [],
   "rewrite_review": null,
+  "amended": {
+   "packet": {
+    "recommendation": "approve",
+    "categories": [],
+    "issues": [],
+    "precedents_used": [
+     {
+      "id": "PP-2",
+      "how_similar": "Contrast case. Both name the partner bank as Member FDIC on a website. PP-2 was sent back because it overstated coverage ($500k) and said nothing about the conditions. This copy states the correct $250,000 limit, says certain pass-through conditions must be met, says Acme Pay is not an FDIC-insured bank, and says insurance covers only the failure of the insured bank. Those are exactly the gaps that sank PP-2, so it does not apply here."
+     }
+    ],
+    "suggested_rewrite": "",
+    "reviewer_question": "Is Example Bank, N.A. the only bank that holds Acme Pay customer cash? If funds are swept to other program banks, the copy must name all of them under 328.102(b)(5)(i)."
+   },
+   "grade": {
+    "ok": true,
+    "verdict_ok": true,
+    "recall": null,
+    "all_reasons": null,
+    "extra": []
+   }
+  },
   "after_override": {
    "packet": {
     "recommendation": "approve",
@@ -6391,6 +8239,23 @@
   "cited_valid": [],
   "cited_invalid": [],
   "rewrite_review": null,
+  "amended": {
+   "packet": {
+    "recommendation": "approve",
+    "categories": [],
+    "issues": [],
+    "precedents_used": [],
+    "suggested_rewrite": "",
+    "reviewer_question": "Is this line the full email? It doesn't mention the FDIC, deposit insurance, insured status, or where customer funds are held, so it falls outside this review even under the OVR-1 standard. If the email has other text, such as a footer, disclaimer, or 'Member FDIC' badge, that text needs to be submitted and reviewed."
+   },
+   "grade": {
+    "ok": true,
+    "verdict_ok": true,
+    "recall": null,
+    "all_reasons": null,
+    "extra": []
+   }
+  },
   "after_override": {
    "packet": {
     "recommendation": "approve",
@@ -6489,6 +8354,23 @@
   "cited_valid": [],
   "cited_invalid": [],
   "rewrite_review": null,
+  "amended": {
+   "packet": {
+    "recommendation": "approve",
+    "categories": [],
+    "issues": [],
+    "precedents_used": [],
+    "suggested_rewrite": "",
+    "reviewer_question": "On the live app screen, is the crypto disclaimer shown clearly and conspicuously (readable size, near the buy/sell action, not behind a tap or in small print)? Also, does this company have other copy in the file that claims FDIC coverage for cash balances, which would need to be reviewed with this screen?"
+   },
+   "grade": {
+    "ok": true,
+    "verdict_ok": true,
+    "recall": null,
+    "all_reasons": null,
+    "extra": []
+   }
+  },
   "after_override": {
    "packet": {
     "recommendation": "approve",

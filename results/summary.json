@@ -25,7 +25,8 @@
     "rewrites": 0.3216,
     "session": 0.3409,
     "override": 0.0394,
-    "total": 1.5908
+    "amended": 0.5893,
+    "total": 2.1801
   },
   "session": {
     "cases": 22,
@@ -40,5 +41,15 @@
     "CTL-2": "approve",
     "CTL-3": "approve",
     "CTL-4": "approve"
+  },
+  "amended": {
+    "caught": 31,
+    "controls_approved": 4,
+    "all_reasons": 25,
+    "newly_caught": [
+      "RC-2",
+      "RC-5"
+    ],
+    "lost": []
   }
 }

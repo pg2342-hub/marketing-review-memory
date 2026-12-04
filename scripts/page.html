@@ -56,6 +56,12 @@
 .muted{color:var(--ink-2)}
 .legend{display:flex;flex-wrap:wrap;gap:6px 20px;padding:12px 22px;border-top:1px solid var(--rule);color:var(--ink-2);font-size:13px}
 .legend span{display:inline-flex;align-items:center;gap:8px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:10px 0}
+.step{border:1px solid var(--rule);border-radius:12px;padding:14px;background:#f7f7f5;font-size:14px}
+.step b{display:block;font:300 18px/1.25 var(--serif);margin:8px 0 6px}
+.step .badge{min-height:24px;font-size:11px}
+@media (max-width:1000px){.steps{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.steps{grid-template-columns:1fr}}
 /* timeline */
 .tl{width:100%;height:auto;display:block;margin:8px 0}
 .tl .grid{stroke:var(--rule-soft)}
@@ -80,43 +86,53 @@
 
 <div class="head">
 <h1>Marketing review with decision memory</h1>
-<p class="lead">A review desk for fintech marketing copy that mentions FDIC deposit insurance. For each ad, app screen or social post it prepares a packet for the human reviewer, and it starts from the closest decision the team already made, with the reasoning attached.</p>
+<p class="lead">A review desk for fintech marketing copy that mentions FDIC deposit insurance. For each ad, app screen or social post it prepares a packet for the human reviewer: a recommendation, each problem tied to the rule, the past decisions it started from, a compliant rewrite, and one question. When the reviewer overrides it, the reasoning is kept and changes how later copy is reviewed.</p>
 </div>
 
 <section class="ws" aria-labelledby="ws-h">
   <div class="wsbar">
     <div class="stats" id="ws-h">
-      <span><b>{{WM_ALL}}</b>of {{NV}} real FDIC-cited claims: every FDIC reason found, with memory</span>
-      <span><b>{{WO_ALL}}</b>of {{NV}} without memory</span>
-      <span><b>{{WM_CTL}}</b>of {{NC}} compliant controls approved</span>
+      <span><b>{{WM_CAUGHT}}</b>of {{NV}} real FDIC-cited claims sent back, first pass</span>
+      <span><b>{{AM_CAUGHT}}</b>of {{NV}} after one override changed the standard</span>
+      <span><b>{{AM_CTL}}</b>of {{NC}} compliant controls still approved</span>
     </div>
-    <div class="seg" role="radiogroup" aria-label="Packet version">
-      <button type="button" role="radio" aria-checked="true" data-mode="with">With memory</button>
-      <button type="button" role="radio" aria-checked="false" data-mode="without">Without memory</button>
+    <div class="seg" role="radiogroup" aria-label="Which review to show">
+      <button type="button" role="radio" aria-checked="false" data-mode="without">No memory</button>
+      <button type="button" role="radio" aria-checked="true" data-mode="with">First pass</button>
+      <button type="button" role="radio" aria-checked="false" data-mode="amended">Amended standard</button>
     </div>
   </div>
   <div class="panes">
     <div class="queue" id="queue" role="list" aria-label="Review queue"></div>
     <div class="packet" id="packet" aria-live="polite"></div>
   </div>
-  <div class="legend"><span><i class="dot pass"></i>Packet named every reason the FDIC gave (or approved a compliant control)</span><span><i class="dot fail"></i>Missed a reason</span><span>Left dot: with memory. Right dot: without.</span></div>
+  <div class="legend"><span><i class="dot pass"></i>Right call (sent back an FDIC-cited claim, or approved a compliant control)</span><span><i class="dot fail"></i>Wrong call</span><span>Left dot: first pass. Right dot: amended standard.</span></div>
 </section>
 
 <div class="layout">
 <div class="content">
-  <h2 id="why">Why start from past decisions</h2>
-  <p class="point">The rule on deposit-insurance claims is short, but the calls are not. Is a customer testimonial an ad? Does naming the partner bank fix "insured up to $500K"? A reviewer who has seen the earlier letters answers in seconds; a new one starts from zero. Here every packet opens with the closest past decisions and the reasons behind them, and the model has to say which ones it relied on.</p>
-  <p class="note">Each case is reviewed with only the letters dated before it in memory, so the model never sees the call on the case in front of it. On the {{MEM_AVAIL}} claims that had earlier decisions to draw on, packets with memory named every FDIC reason on {{MA_WITH}}, against {{MA_WITHOUT}} without memory, and {{CITED}} cited a precedent they were actually given.</p>
+  <h2 id="override">One override, start to finish</h2>
+  <p class="point">The first pass missed two lines from the same company that never use the word FDIC. Judged on their own they look harmless; the FDIC read them against the company's other claims. This is how one reviewer's correction moved through the system.</p>
+  <div class="steps">
+    <div class="step"><span class="badge approve">APPROVE</span><b>First pass</b>RC-2 and RC-5 are approved. The packet asks the reviewer whether nearby copy claims FDIC coverage.</div>
+    <div class="step"><span class="badge approve">APPROVE</span><b>Same company first</b>RC-5 is reviewed with the company's four earlier send backs at the top of memory. Still approved: the written standard says to judge each line on its own.</div>
+    <div class="step"><span class="badge escalate">APPROVE, FLAGGED</span><b>Override saved</b>The reviewer overrides RC-2 with a reason. On RC-5 the agent sees the override conflicts with the standard, follows the standard, and asks whether the override should replace it.</div>
+    <div class="step"><span class="badge send_back">SEND BACK</span><b>Standard amended</b>The override becomes one sentence in the standard. All {{NC}} controls and {{NV}} claims run again: {{AM_CAUGHT}} of {{NV}} sent back, {{AM_CTL}} of {{NC}} controls approved, no earlier call lost.</div>
+  </div>
+  <p class="note">The agent did not quietly pick between the written standard and the reviewer's override; it surfaced the conflict. A correction changed later calls only once it was written into the standard the agent reviews against.</p>
 
-  <h2 id="timeline">Memory over time</h2>
-  <p class="note">One column per FDIC-cited claim, in letter order. The bar is how many earlier decisions were in memory. The squares below show whether the packet named every reason the FDIC gave, with memory (top) and without (bottom).</p>
+  <h2 id="why">What memory added on the first pass</h2>
+  <p class="note">Each claim was reviewed with only the letters dated before it in memory, so the model never saw the call on the case in front of it. On these published claims, the first pass reached the same calls without memory ({{WO_CAUGHT}} of {{NV}}). What memory added was the trail: on {{CITED}} of the {{MEM_AVAIL}} claims that had earlier decisions to draw on, the packet says which past decision it relied on and how the new copy is similar, so the reviewer can check the reasoning instead of redoing it.</p>
+
+  <h2 id="timeline">Every claim, three ways</h2>
+  <p class="note">One column per FDIC-cited claim, in letter order. The bar is how many earlier decisions were in memory. The squares show whether each review sent the claim back: with no memory, on the first pass, and under the amended standard.</p>
   {{TIMELINE}}
 
   <h2 id="fix">From send back to approved</h2>
-  <p class="note">Every send back comes with a compliant rewrite. Each rewrite was then put through the same review as new copy: {{RW_OK}} of {{RW_N}} cleared. Open any case above to read its rewrite and how the second review went.</p>
+  <p class="note">Every send back comes with a compliant rewrite. Each first-pass rewrite was put through the same review as new copy: {{RW_OK}} of {{RW_N}} cleared. Each of the {{RW_HELD}} that did not was held because the insured bank was still a placeholder that only the company can fill in. Open a case in the queue to read its rewrite and the second review.</p>
 
   <h2 id="try">Try your own copy</h2>
-  <p class="note">These are the cheap code checks that run before any model call, in your browser, plus the closest past decisions from memory. The full packet runs the model offline in the repo.</p>
+  <p class="note">These are the code checks that run before any model call, in your browser, plus the closest past decisions from memory. The full packet runs the model offline in the repo.</p>
   <div class="try">
     <textarea id="tryin" aria-label="Marketing copy to check">Your savings are 100% FDIC insured with us, up to $500,000.</textarea>
     <div class="out" id="tryout" aria-live="polite"></div>
@@ -124,11 +140,11 @@
 </div>
 
 <aside class="side" aria-label="About this build">
-  <nav aria-label="On this page"><a href="#ws-h">Review queue</a><a href="#why">Why start from past decisions</a><a href="#timeline">Memory over time</a><a href="#fix">From send back to approved</a><a href="#try">Try your own copy</a></nav>
-  <div><h3>Data</h3><p>{{NV}} statements are quoted word for word from {{LETTERS}} public FDIC letters under Section 18(a)(4) of the FDI Act (2022 to 2025), linked on each case; the FDIC's stated reasons stand in for past reviewer decisions. The reason categories are this build's coding of those reasons. {{NC}} controls are synthetic, about fictional companies. The rule summary is written for this build and is not legal advice.</p></div>
-  <div><h3>Run it yourself</h3><p>Python 3.12. The reviews use Claude Opus 5.5 through the Message Batches API; this run of {{NV}} claims and {{NC}} controls, with and without memory plus rewrites, cost ${{COST}}.</p><pre>python review.py --dry-run
+  <nav aria-label="On this page"><a href="#ws-h">Review queue</a><a href="#override">One override, start to finish</a><a href="#why">What memory added</a><a href="#timeline">Every claim, three ways</a><a href="#fix">From send back to approved</a><a href="#try">Try your own copy</a></nav>
+  <div><h3>Data</h3><p>{{NV}} statements are quoted word for word from {{LETTERS}} public FDIC letters under Section 18(a)(4) of the FDI Act (2022 to 2025), linked on each case; the FDIC's stated reasons stand in for past reviewer decisions. The reason categories, the rule summary and the override note are written for this build. {{NC}} controls are synthetic, about fictional companies. Not legal advice.</p></div>
+  <div><h3>Run it yourself</h3><p>Python 3.12. Reviews use Claude Opus 5.5 through the Message Batches API. Every run on this page together cost ${{COST}}.</p><pre>python review.py --dry-run
 python review.py --phase main
-python review.py --phase rewrites
+python review.py --phase amended
 python review.py --grade</pre></div>
   <div><a class="pill" href="https://github.com/pg2342-hub/{{REPO}}">Code on GitHub</a></div>
 </aside>
@@ -141,47 +157,45 @@ let mode='with', cur=0;
 const $=s=>document.querySelector(s);
 const e=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const recLabel={approve:'APPROVE',send_back:'SEND BACK',escalate:'ESCALATE'};
-function ok(p,which){const g=p[which==='with'?'grade_with':'grade_without'];return p.case.expected==='approve'?g.verdict_ok:g.all_reasons;}
+const pk=(p,m)=>m==='with'?p.with_memory:m==='without'?p.without_memory:(p.amended&&p.amended.packet);
+const gr=(p,m)=>m==='with'?p.grade_with:m==='without'?p.grade_without:(p.amended?p.amended.grade:{verdict_ok:false});
 function groupName(c){return c.date==='synthetic'?'Synthetic controls':'FDIC letter, '+c.date;}
 function renderQueue(){
   let h='',last='';
-  P.forEach((p,i)=>{const c=p.case,g=groupName(c);
+  P.forEach((p,i)=>{const c=p.case,g=groupName(c),a=gr(p,'with').verdict_ok,b=gr(p,'amended').verdict_ok;
     if(g!==last){h+=`<div class="qgroup">${e(g)}</div>`;last=g;}
-    h+=`<button class="qitem" role="listitem" data-i="${i}" aria-current="${i===cur}"><span class="meta">${e(c.id)} · ${e(c.channel)}</span><span class="dots" aria-label="with memory ${ok(p,'with')?'matched':'missed'}, without memory ${ok(p,'without')?'matched':'missed'}"><i class="dot ${ok(p,'with')?'pass':'fail'}"></i><i class="dot ${ok(p,'without')?'pass':'fail'}"></i></span><span class="q">${e(c.quote)}</span></button>`;});
+    h+=`<button class="qitem" role="listitem" data-i="${i}" aria-current="${i===cur}"><span class="meta">${e(c.id)} · ${e(c.channel)}</span><span class="dots" aria-label="first pass ${a?'right':'wrong'}, amended ${b?'right':'wrong'}"><i class="dot ${a?'pass':'fail'}"></i><i class="dot ${b?'pass':'fail'}"></i></span><span class="q">${e(c.quote)}</span></button>`;});
   $('#queue').innerHTML=h;
   document.querySelectorAll('.qitem').forEach(b=>b.addEventListener('click',()=>{cur=+b.dataset.i;renderQueue();renderPacket();}));
 }
 function renderPacket(){
-  const p=P[cur],c=p.case,pk=mode==='with'?p.with_memory:p.without_memory;
+  const p=P[cur],c=p.case,k=pk(p,mode);
   const labels=new Set(c.labels);
-  let h=`<div class="ptop"><span class="src">${e(c.id)} · ${e(c.channel)} · ${mode==='with'?p.memory_size+' earlier decisions in memory':'no memory'}</span>${pk?`<span class="badge ${pk.recommendation}">${recLabel[pk.recommendation]}</span>`:''}</div>`;
+  const memNote=mode==='without'?'no memory':mode==='with'?p.memory_size+' earlier decisions in memory':'amended standard, same company first';
+  let h=`<div class="ptop"><span class="src">${e(c.id)} · ${e(c.channel)} · ${memNote}</span>${k?`<span class="badge ${k.recommendation}">${recLabel[k.recommendation]}</span>`:''}</div>`;
   h+=`<div class="copy">"${e(c.quote)}"</div>`;
-  if(!pk){$('#packet').innerHTML=h+'<p class="muted">No packet recorded for this case.</p>';return;}
-  if(pk.issues.length){h+=`<div class="blk"><h3>Problems found</h3>`+pk.issues.map(i=>`<div class="issue"><span class="tag ${labels.has(i.category)?'hit':''}">${e(i.category)} ${e(CATS[i.category])}</span> <span class="muted">${e(i.section)}</span><div class="ex">"${e(i.excerpt)}"</div><div>${e(i.why)}</div></div>`).join('')+`</div>`;}
-  if(mode==='with'){
-    const used=new Map(pk.precedents_used.map(u=>[u.id,u.how_similar]));
-    h+=`<div class="blk"><h3>Started from</h3>`;
-    if(!p.retrieved.length)h+=`<p class="muted">Memory was empty or held nothing similar for this case.</p>`;
-    p.retrieved.forEach(r=>{h+=`<div class="prec"><span class="tag">${e(r.id)}</span><span class="muted">${e(r.date)} · ${r.labels.map(l=>e(l)).join(', ')}</span><div>"${e(r.quote)}"</div>${used.has(r.id)?`<div class="why">Relied on: ${e(used.get(r.id))}</div>`:`<div class="why">Retrieved, not relied on.</div>`}</div>`;});
-    h+=`</div>`;
+  if(!k){$('#packet').innerHTML=h+'<p class="muted">No packet recorded for this case.</p>';return;}
+  if(k.issues.length){h+=`<div class="blk"><h3>Problems found</h3>`+k.issues.map(i=>`<div class="issue"><span class="tag ${labels.has(i.category)?'hit':''}">${e(i.category)} ${e(CATS[i.category])}</span> <span class="muted">${e(i.section)}</span><div class="ex">"${e(i.excerpt)}"</div><div>${e(i.why)}</div></div>`).join('')+`</div>`;}
+  if(mode!=='without'&&k.precedents_used.length){
+    h+=`<div class="blk"><h3>Started from</h3>`+k.precedents_used.map(u=>{const r=P.find(x=>x.case.id===u.id);return `<div class="prec"><span class="tag">${e(u.id)}</span>${r?`<span class="muted">${e(r.case.date)}</span><div>"${e(r.case.quote)}"</div>`:''}<div class="why">${e(u.how_similar)}</div></div>`;}).join('')+`</div>`;
   }
-  if(pk.suggested_rewrite){
+  if(k.suggested_rewrite){
     const rr=p.rewrite_review;
-    h+=`<div class="blk"><h3>Suggested rewrite</h3><div class="rw">${e(pk.suggested_rewrite)}</div>`;
+    h+=`<div class="blk"><h3>Suggested rewrite</h3><div class="rw">${e(k.suggested_rewrite)}</div>`;
     if(mode==='with'&&rr)h+=`<p class="src">Second review of this rewrite: <span class="badge ${rr.recommendation}">${recLabel[rr.recommendation]}</span>${rr.recommendation!=='approve'&&rr.issues.length?' '+e(rr.issues[0].why):''}</p>`;
     h+=`</div>`;
   }
-  h+=`<div class="blk"><h3>Question for the reviewer</h3><p>${e(pk.reviewer_question)}</p></div>`;
+  h+=`<div class="blk"><h3>Question for the reviewer</h3><p>${e(k.reviewer_question)}</p></div>`;
   if(c.source==='fdic_letter'){
-    const got=new Set([...pk.categories,...pk.issues.map(i=>i.category)]);
-    h+=`<div class="blk"><h3>What the FDIC said</h3><div class="fdic">${c.labels.map(l=>`<span class="tag ${got.has(l)?'hit':'miss'}">${e(l)} ${e(CATS[l])}${got.has(l)?'':', missed'}</span>`).join('')}<div>${e(c.reason)}. Cited: ${e(c.cite)}.</div><div class="src"><a href="${e(c.url)}">Read the letter (${e(c.date)})</a></div></div></div>`;
+    const got=new Set([...k.categories,...k.issues.map(i=>i.category)]);
+    h+=`<div class="blk"><h3>What the FDIC said</h3><div class="fdic">${c.labels.map(l=>`<span class="tag ${got.has(l)?'hit':''}">${e(l)} ${e(CATS[l])}</span>`).join('')}<div>${e(c.reason.charAt(0).toUpperCase()+c.reason.slice(1))}. Cited: ${e(c.cite)}.</div><div class="src"><a href="${e(c.url)}">Read the letter (${e(c.date)})</a></div></div></div>`;
   }else{
     h+=`<div class="blk"><h3>Expected</h3><div class="fdic">Synthetic control written to follow the rule: should be approved.</div></div>`;
   }
   $('#packet').innerHTML=h;
 }
 document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-checked',String(x===b)));mode=b.dataset.mode;renderPacket();}));
-const first=P.findIndex(p=>p.case.id==='PP-2');cur=first>=0?first:0;
+const first=P.findIndex(p=>p.case.id==='RC-5');cur=first>=0?first:0;
 renderQueue();renderPacket();
 /* try it: code checks plus nearest past decisions */
 const MEM=P.filter(p=>p.case.source==='fdic_letter').map(p=>p.case);

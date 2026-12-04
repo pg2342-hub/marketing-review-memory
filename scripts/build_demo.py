@@ -31,7 +31,7 @@ def timeline_svg(packets: list[dict]) -> str:
     """One column per case in date order: memory size as a bar, and two squares for full-reason match."""
     viol = [p for p in packets if p["case"]["expected"] == "send_back"]
     n = len(viol)
-    w, h, left, top = 760, 230, 44, 18
+    w, h, left, top = 760, 250, 74, 18
     col = (w - left - 10) / n
     maxm = max(p["memory_size"] for p in viol) or 1
     plot_h = 120
@@ -48,18 +48,18 @@ def timeline_svg(packets: list[dict]) -> str:
         m = p["memory_size"]
         bh = plot_h * m / maxm
         out.append(f'<rect x="{x+2:.1f}" y="{top+plot_h-bh:.1f}" width="{col-4:.1f}" height="{bh:.1f}" class="mem"><title>{esc(p["case"]["id"])}: {m} earlier decisions in memory</title></rect>')
-        for row, key in ((0, "grade_with"), (1, "grade_without")):
-            ok = p[key]["all_reasons"]
+        rows = (("No memory", p["grade_without"]["verdict_ok"]), ("First pass", p["grade_with"]["verdict_ok"]), ("Amended", p["amended"]["grade"]["verdict_ok"]))
+        for row, (name, ok) in enumerate(rows):
             cls = "pass" if ok else "fail"
             y = top + plot_h + 14 + row * (col + 2)
-            out.append(f'<rect x="{x+2:.1f}" y="{y:.1f}" width="{col-4:.1f}" height="{col-4:.1f}" rx="2" class="sq {cls}"><title>{esc(p["case"]["id"])} {"with" if row == 0 else "without"} memory: {"all FDIC reasons found" if ok else "missed a reason"}</title></rect>')
+            out.append(f'<rect x="{x+2:.1f}" y="{y:.1f}" width="{col-4:.1f}" height="{col-4:.1f}" rx="2" class="sq {cls}"><title>{esc(p["case"]["id"])}, {name}: {"sent back" if ok else "approved"}</title></rect>')
         d = p["case"]["date"]
         if d != prev_date:
             out.append(f'<text x="{x+2:.1f}" y="{h-4}" class="ax">{d[:7]}</text>')
             prev_date = d
     y0 = top + plot_h + 14
-    out.append(f'<text x="{left-6}" y="{y0+col/2+2:.1f}" class="ax" text-anchor="end">with</text>')
-    out.append(f'<text x="{left-6}" y="{y0+col*1.5+4:.1f}" class="ax" text-anchor="end">without</text>')
+    for row, name in enumerate(("no memory", "first pass", "amended")):
+        out.append(f'<text x="{left-6}" y="{y0+row*(col+2)+col/2+1:.1f}" class="ax" text-anchor="end">{name}</text>')
     out.append(f'<text x="{left}" y="{top-6}" class="ax">earlier decisions in memory</text>')
     out.append("</svg>")
     return "".join(out)
@@ -70,9 +70,10 @@ def build() -> str:
     s = json.loads((ROOT / "results" / "summary.json").read_text(encoding="utf-8"))
     wm, wo = s["with_memory"], s["without_memory"]
     nv, nc = s["fdic_claims"], s["controls"]
+    am = s["amended"]
     lead_desc = (
-        f"With memory, the packet named every reason the FDIC gave on {wm['all_reasons']} of {nv} real claims; "
-        f"without memory, {wo['all_reasons']} of {nv}. {wm['controls_approved']} of {nc} compliant controls approved."
+        f"First pass sent back {wm['caught']} of {nv} real FDIC-cited claims; after one reviewer override changed the standard, "
+        f"{am['caught']} of {nv}, with {am['controls_approved']} of {nc} compliant controls still approved."
     )
     data = json.dumps({"packets": packets, "cats": CAT_NAMES}, ensure_ascii=False).replace("</", "<\\/")
     tmpl = (ROOT / "scripts" / "page.html").read_text(encoding="utf-8")
@@ -92,7 +93,10 @@ def build() -> str:
         .replace("{{MA_WITHOUT}}", str(s["memory_available_all_reasons_without"]))
         .replace("{{CITED}}", str(s["cited_precedent"]))
         .replace("{{RW_N}}", str(s["rewrites_reviewed"]))
+        .replace("{{RW_HELD}}", str(s["rewrites_reviewed"] - s["rewrites_cleared"]))
         .replace("{{RW_OK}}", str(s["rewrites_cleared"]))
+        .replace("{{AM_CAUGHT}}", str(am["caught"]))
+        .replace("{{AM_CTL}}", str(am["controls_approved"]))
         .replace("{{COST}}", f"{s['cost_usd']['total']:.2f}")
         .replace("{{TIMELINE}}", timeline_svg(packets))
         .replace("{{DATA}}", data)

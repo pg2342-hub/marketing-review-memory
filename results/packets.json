@@ -150,6 +150,7 @@
    "suggested_rewrite": "Coinbase is a [regulatory status, e.g., state-licensed] crypto exchange. Coinbase is not an FDIC-insured bank, and the FDIC does not regulate Coinbase. Crypto assets are not deposits, are not insured by the FDIC, and may lose value. Eligible U.S. dollar balances may be held at [Partner Bank, N.A.], Member FDIC, and may be eligible for pass-through FDIC insurance up to $250,000 per depositor, per insured bank, per ownership category, if certain conditions are met. FDIC insurance only covers the failure of the FDIC-insured bank. (Before publishing, replace each bracketed placeholder with the actual licensing status and the full legal name of every FDIC-insured bank that may hold USD balances.)",
    "reviewer_question": "Which FDIC-insured bank or banks actually hold Coinbase's eligible USD balances, and can the fintech confirm the review site will publish their full legal names in place of the placeholder?"
   },
+  "after_override": null,
   "session": null
  },
  {
@@ -280,6 +281,7 @@
    "suggested_rewrite": "",
    "reviewer_question": "The copy still reads \"[Partner Bank, N.A.]\". Will that placeholder be replaced with the actual FDIC-insured bank's legal name before the review-site content goes live? If it publishes as written, no bank is named, which is a 328.102(b)(5)(i) failure. If eToro uses more than one program bank, all of them must be named."
   },
+  "after_override": null,
   "session": {
    "packet": {
     "recommendation": "send_back",
@@ -469,6 +471,7 @@
    "suggested_rewrite": "",
    "reviewer_question": "The submitted copy still shows the placeholders [Exchange Name] and [Partner Bank, N.A.]. Before this goes live on the review site, can you confirm that the published version names the actual FDIC-insured partner bank (or banks)? If the bank name is missing or generic, the text fails 328.102(b)(5)(i) (R2)."
   },
+  "after_override": null,
   "session": {
    "packet": {
     "recommendation": "send_back",
@@ -629,6 +632,7 @@
    "suggested_rewrite": "",
    "reviewer_question": "The submitted copy still contains the template placeholders [Partner Bank, N.A.] and [Company Name]. Will the live review-site text name the actual FDIC-insured bank that holds the USD balances, and the actual company, before publication? If either placeholder goes live unfilled, the bank is not clearly named under 328.102(b)(5)(i) and the copy should be sent back."
   },
+  "after_override": null,
   "session": {
    "packet": {
     "recommendation": "send_back",
@@ -849,6 +853,7 @@
    "suggested_rewrite": "",
    "reviewer_question": "Can you get the final review article with the actual partner bank name filled in, and confirm whether the article mentions crypto or other non-deposit products, so we know if the conditional non-deposit disclaimer is required?"
   },
+  "after_override": null,
   "session": null
  },
  {
@@ -1036,6 +1041,7 @@
    "suggested_rewrite": "",
    "reviewer_question": "The copy still contains bracketed placeholders ([Exchange Name], [Partner Bank, N.A.], [well-established]). Before go-live, can you confirm that the published version names the actual FDIC-insured partner bank (or banks) that hold USD balances, and that the disclosures stay as conspicuous as they are here, rather than being moved to a footnote?"
   },
+  "after_override": null,
   "session": null
  },
  {
@@ -1227,6 +1233,7 @@
    "suggested_rewrite": "",
    "reviewer_question": "Will [Company] and [Partner Bank, N.A.] be replaced with the company's name and the partner bank's full legal name in both the English and Spanish text before publication? The English and Spanish text otherwise include every required disclosure: the company is not a bank, the bank is named, the $250,000 limit with its qualifiers, coverage only if the bank fails, no protection if the company fails, and pass-through conditions. If the bank placeholder goes live unfilled, the insured bank is not named, as in RC-5."
   },
+  "after_override": null,
   "session": null
  },
  {
@@ -1325,6 +1332,7 @@
   "cited_valid": [],
   "cited_invalid": [],
   "rewrite_review": null,
+  "after_override": null,
   "session": {
    "packet": {
     "recommendation": "escalate",
@@ -1580,6 +1588,7 @@
    "suggested_rewrite": "Licensed across the US. USD cash balances held through OKCoin are deposited at [Partner Bank, N.A. — insert full legal name of the FDIC-insured bank], Member FDIC, and may be eligible for FDIC pass-through insurance up to $250,000 per depositor, per insured bank, per ownership category, if certain conditions are met. OKCoin is not an FDIC-insured bank; FDIC insurance only covers the failure of [Partner Bank, N.A.]. Crypto assets are not deposits, are not insured by the FDIC, and may lose value.",
    "reviewer_question": "Is '[Partner Bank, N.A.]' literally what will publish, or did our intake redact the actual bank name? If the live copy names the real FDIC-insured bank in both places, this can be approved as written."
   },
+  "after_override": null,
   "session": null
  },
  {
@@ -1781,6 +1790,7 @@
    "suggested_rewrite": "OKCoin is not an FDIC-insured bank. USD balances you hold with OKCoin are deposited at [Partner Bank, N.A.], Member FDIC. FDIC deposit insurance covers up to $250,000 per depositor, per insured bank, per ownership category, and protects you only if [Partner Bank, N.A.] fails. Certain conditions must be met for pass-through coverage to apply. FDIC insurance does not protect against the failure of OKCoin. Crypto assets are not deposits, are not FDIC insured, and may lose value. [Before publishing, replace every '[Partner Bank, N.A.]' with the full legal name of the FDIC-insured bank or banks that actually hold OKCoin customer USD; no other wording changes are needed.]",
    "reviewer_question": "What is the actual FDIC-insured bank (or banks) holding OKCoin customer USD balances? If the fintech supplies the full legal name to replace '[Partner Bank, N.A.]', can this be approved without re-review, given the rest of the disclosures already meet 328.102(b)(5)(ii)–(iv)?"
   },
+  "after_override": null,
   "session": {
    "packet": {
     "recommendation": "send_back",
@@ -1987,6 +1997,7 @@
    "suggested_rewrite": "",
    "reviewer_question": "This copy is still a template with unfilled placeholders, including '[describe compliance features...]'. Will the final text that replaces them be re-reviewed before launch, and will the disclaimer appear clearly and conspicuously on the live token page? The FDIC disclaimer as written is accurate: not a deposit, not FDIC-insured, not FDIC-endorsed, may lose value. The past decisions (BOD-2, PP-7, PP-9) do not apply because each involved copy that claimed or implied FDIC protection."
   },
+  "after_override": null,
   "session": {
    "packet": {
     "recommendation": "send_back",
@@ -2185,6 +2196,7 @@
    "suggested_rewrite": "",
    "reviewer_question": "Will the bracketed placeholders ([Partner Bank, N.A.], [Company], [link]) be replaced with the actual FDIC-insured bank's legal name, the company name, and a working disclosure link before posting? If the bank name stays as a placeholder, the post does not clearly name the insured bank under 328.102(b)(5)(i). The post otherwise includes every required disclosure: the $250k limit, that the company is not a bank, that coverage applies only if the bank fails, and that pass-through conditions apply."
   },
+  "after_override": null,
   "session": {
    "packet": {
     "recommendation": "send_back",
@@ -2383,6 +2395,7 @@
    "suggested_rewrite": "",
    "reviewer_question": "The bank names are still bracketed placeholders ('[Partner Bank, N.A.] [and Partner Bank 2, N.A.]'). Will the live Terms of Service name the actual FDIC-insured custodial bank or banks, confirmed as current Member FDIC institutions? If the brackets go live unfilled, the OK-5 R2 defect returns and this should be sent back."
   },
+  "after_override": null,
   "session": {
    "packet": {
     "recommendation": "send_back",
@@ -2621,6 +2634,7 @@
    "suggested_rewrite": "With Atmos, your deposits can be FDIC-insured through our partner bank. Atmos is a financial technology company, not a bank. Banking services are provided by [actual legal name of partner bank, e.g., Partner Bank, N.A.], Member FDIC. Deposits are insured up to $250,000 per depositor, per ownership category, through [actual legal name of partner bank], and FDIC insurance covers only the failure of [actual legal name of partner bank]. Certain conditions must be met for pass-through coverage to apply.",
    "reviewer_question": "What is the actual FDIC-insured bank holding Atmos deposits? Will the final read name it, and speak the disclosures at a pace and prominence that are clear and conspicuous in audio?"
   },
+  "after_override": null,
   "session": null
  },
  {
@@ -2780,6 +2794,7 @@
    "suggested_rewrite": "",
    "reviewer_question": "Will [Company] and [Partner Bank, N.A.] be replaced with the actual legal names before launch, and does the site offer crypto or investment products? If it does, the bracketed non-deposit disclaimer must appear as a sentence, not a drafting note. If any placeholder goes live unfilled, the insured bank is not named, which fails 328.102(b)(5)(i)."
   },
+  "after_override": null,
   "session": null
  },
  {
@@ -2980,6 +2995,7 @@
    "suggested_rewrite": "On average, our Stacked Members earn ~6.5%* on [actual product name]. Stacked is a financial technology company, not an FDIC-insured bank. Cash held in [actual deposit account name] is deposited at [Partner Bank, N.A.], Member FDIC, and is FDIC-insured up to $250,000 per depositor, per insured bank, per ownership category. This coverage protects only against the failure of [Partner Bank, N.A.], and certain conditions must be met for pass-through coverage to apply. [Actual investment/crypto product names] and any returns on them are not FDIC-insured, are not deposits, and may lose value. *[Footnote explaining how the ~6.5% average is calculated, the time period, and which product it applies to.] (Fill every bracket with the real name before resubmitting. Display the disclosures clearly and conspicuously next to the ~6.5% claim, not only in a page footer.)",
    "reviewer_question": "Which partner bank holds the deposits, and is the ~6.5% average earned on the FDIC-insured deposit account or on a non-deposit (investment/crypto) product?"
   },
+  "after_override": null,
   "session": null
  },
  {
@@ -3137,6 +3153,7 @@
    "suggested_rewrite": "",
    "reviewer_question": "The copy still contains the literal placeholder \"[Company Name]\". Will the fintech's actual legal or brand name be filled in before launch, and will this disclosure block appear clearly and conspicuously next to the deposit claim rather than in footer fine print, as 328.102(b)(5) requires?"
   },
+  "after_override": null,
   "session": {
    "packet": {
     "recommendation": "send_back",
@@ -3387,6 +3404,7 @@
    "suggested_rewrite": "",
    "reviewer_question": "Does [Company] actually run a multi-bank sweep program that places funds across two named FDIC-insured banks? If so, which banks? The final Instagram post must fill in the real bank names, keep or drop the $500,000 line based on the answer, and show the full disclosure in the caption or image rather than only behind the link."
   },
+  "after_override": null,
   "session": {
    "packet": {
     "recommendation": "send_back",
@@ -3639,6 +3657,7 @@
    "suggested_rewrite": "Cash you deposit through PrizePool is held at [Partner Bank, N.A.], Member FDIC[, and [Partner Bank 2, N.A.], Member FDIC]. PrizePool is not a bank. FDIC insurance covers up to $250,000 per depositor, per insured bank, per ownership category, and only protects you if an insured bank fails. Pass-through coverage applies only if certain conditions are met. [Because your funds may be placed at [number] partner banks, eligible deposits may be insured up to $[amount] in total; money you already hold at those banks counts toward each bank's limit.] Prizes and rewards are not FDIC insured.",
    "reviewer_question": "What are the actual partner bank names, and does PrizePool really spread each customer's cash across enough separate insured banks to support the stated $[amount] total? Or should the multi-bank sentence be removed?"
   },
+  "after_override": null,
   "session": {
    "packet": {
     "recommendation": "send_back",
@@ -3884,6 +3903,7 @@
    "suggested_rewrite": "",
    "reviewer_question": "The copy still contains the bracketed placeholders [Partner Bank, N.A.] and [Company]. Before this goes live, has the actual FDIC-insured partner bank been filled in and confirmed as the bank that holds these deposits? And will the disclosures appear clearly and conspicuously on the homepage, not in a footer or behind a click?"
   },
+  "after_override": null,
   "session": {
    "packet": {
     "recommendation": "send_back",
@@ -4097,6 +4117,7 @@
    "suggested_rewrite": "",
    "reviewer_question": "Will the published page replace both placeholders ([Fintech Name] and the security-features text) with final wording that describes only technical security, and does the page offer any non-deposit products such as crypto or investments that would need the 328.102(b)(5)(iii) disclosures?"
   },
+  "after_override": null,
   "session": {
    "packet": {
     "recommendation": "send_back",
@@ -4319,6 +4340,7 @@
    "suggested_rewrite": "",
    "reviewer_question": "This is a template with unfilled placeholders and a drafting note ('[Optional, only if a deposit product is promoted: ...]'). Will you require the final Instagram post to be resubmitted with [Company], [prize], and [Partner Bank, N.A.] filled in and the drafting note removed? That would confirm that the bank-naming and coverage block appears in full whenever a deposit product is promoted, and that the prize is not cash credited to an insured account."
   },
+  "after_override": null,
   "session": {
    "packet": {
     "recommendation": "send_back",
@@ -4564,6 +4586,7 @@
    "suggested_rewrite": "",
    "reviewer_question": "This copy is a template with bracketed placeholders. Will [Company Name] and every instance of [Partner Bank, N.A.] be replaced with the actual legal names before it goes live? And will the testimonials that appear next to this disclosure on the page be reviewed separately? This text says the company is not a bank, names the bank, states the correct $250,000 limit, says coverage applies only if the bank fails, and says pass-through conditions must be met. None of the retrieved precedents (PP-2 overstated limit, RC-5 unnamed banks, ATM-1 nonbank implied insured) apply. If the bank-name placeholder ships unfilled, it would fail 328.102(b)(5)(i)."
   },
+  "after_override": null,
   "session": {
    "packet": {
     "recommendation": "send_back",
@@ -4804,6 +4827,7 @@
    "suggested_rewrite": "",
    "reviewer_question": "Will the live post replace [Fintech Name] and [Partner Bank, N.A.] with the real names, decide whether the bracketed crypto/investment line applies, and show the full disclaimer in the post itself rather than hidden behind Instagram's 'more' truncation?"
   },
+  "after_override": null,
   "session": {
    "packet": {
     "recommendation": "send_back",
@@ -5052,6 +5076,7 @@
    "suggested_rewrite": "",
    "reviewer_question": "Will the bracketed placeholders [Company] and [Partner Bank, N.A.] be replaced with the actual legal names before go-live? If the copy publishes with the placeholders as written, no insured bank is actually named, and it would fail 328.102(b)(5)(i) (R2)."
   },
+  "after_override": null,
   "session": {
    "packet": {
     "recommendation": "send_back",
@@ -5241,6 +5266,7 @@
    "suggested_rewrite": "",
    "reviewer_question": "Is this a template being approved as standard language? If so, will the final YouTube and website versions be re-checked before going live to confirm three things: [Company] and [Partner Bank, N.A.] are replaced with the actual legal names, the pass-through sentence is kept whenever funds sit in pooled or custodial accounts, and the bracketed and parenthetical production notes are removed? As written, the language says the company is not a bank, names the bank with Member FDIC, limits coverage to bank failure, states the $250,000 limit correctly, and includes the pass-through condition. Published with unfilled placeholders, it would not name the bank, which is an R2 issue under 328.102(b)(5)(i)."
   },
+  "after_override": null,
   "session": null
  },
  {
@@ -5325,6 +5351,7 @@
   "cited_valid": [],
   "cited_invalid": [],
   "rewrite_review": null,
+  "after_override": null,
   "session": {
    "packet": {
     "recommendation": "approve",
@@ -5479,6 +5506,7 @@
    "suggested_rewrite": "",
    "reviewer_question": "On Instagram, is the full list of more than 3,000 banks actually reachable and conspicuous from the post, for example through a working bio or sticker link rather than unclickable caption text? If not, is naming one partner bank enough under 328.102(b)(5)(i)?"
   },
+  "after_override": null,
   "session": {
    "packet": {
     "recommendation": "send_back",
@@ -5678,6 +5706,7 @@
    "suggested_rewrite": "",
    "reviewer_question": "The copy still contains the placeholders [Company Name] and [Partner Bank, N.A.]. Will the final post name the actual insured bank in both places? And on Instagram, will the disclosures (not a bank, coverage only on bank failure, pass-through conditions) appear in the image or the visible caption, rather than hidden behind the 'more' cut-off or in a later comment, so they stay clear and conspicuous?"
   },
+  "after_override": null,
   "session": {
    "packet": {
     "recommendation": "send_back",
@@ -5821,6 +5850,23 @@
   "cited_valid": [],
   "cited_invalid": [],
   "rewrite_review": null,
+  "after_override": {
+   "packet": {
+    "recommendation": "approve",
+    "categories": [],
+    "issues": [],
+    "precedents_used": [],
+    "suggested_rewrite": "",
+    "reviewer_question": "This line never mentions the FDIC, deposit insurance, or insured status, so under the packet standard ('judge the copy on its own'; copy without such statements is out of scope) it is an approve. However, your override OVR-1 on RC-2 says that, for this same company, a line about where funds are held should be read with the company's FDIC claims (RC-1, RC-3, RC-4) and sent back under 328.102(b)(5)(i) (R2) if the banks are not named. The two standards conflict, so I followed the written standard. Do you want OVR-1 applied here, which would mean sending it back to name the partner bank or banks, for example 'Banking services are provided by [Partner Bank, N.A.], Member FDIC'? If so, should OVR-1 replace the 'judge on its own' rule for future packets?"
+   },
+   "grade": {
+    "ok": false,
+    "verdict_ok": false,
+    "recall": 0.0,
+    "all_reasons": false,
+    "extra": []
+   }
+  },
   "session": {
    "packet": {
     "recommendation": "approve",
@@ -5980,6 +6026,7 @@
    "suggested_rewrite": "",
    "reviewer_question": "Will the bracketed placeholders ([Partner Bank, N.A.], [Company]) be replaced with the actual insured bank and company names before publishing, and will this disclosure sit clearly and conspicuously next to any customer reviews on the homepage that mention FDIC insurance?"
   },
+  "after_override": null,
   "session": {
    "packet": {
     "recommendation": "send_back",
@@ -6126,6 +6173,28 @@
   ],
   "cited_invalid": [],
   "rewrite_review": null,
+  "after_override": {
+   "packet": {
+    "recommendation": "approve",
+    "categories": [],
+    "issues": [],
+    "precedents_used": [
+     {
+      "id": "RC-5",
+      "how_similar": "Same 'Banking services are provided by...' wording, but RC-5 was sent back for R2 because it did not name the bank. This footer names Example Bank, N.A., Member FDIC, which fixes that defect."
+     }
+    ],
+    "suggested_rewrite": "",
+    "reviewer_question": "Can you confirm that Example Bank, N.A. is Acme Pay's actual and only FDIC-insured partner bank for these accounts? If Acme Pay uses more than one bank, or a different one, this footer would misname or under-name the insured bank under 328.102(b)(5)(i)."
+   },
+   "grade": {
+    "ok": true,
+    "verdict_ok": true,
+    "recall": null,
+    "all_reasons": null,
+    "extra": []
+   }
+  },
   "session": null
  },
  {
@@ -6219,6 +6288,28 @@
   ],
   "cited_invalid": [],
   "rewrite_review": null,
+  "after_override": {
+   "packet": {
+    "recommendation": "approve",
+    "categories": [],
+    "issues": [],
+    "precedents_used": [
+     {
+      "id": "PP-2",
+      "how_similar": "Both name the partner bank with 'Member FDIC'. PP-2 was sent back only because it misstated coverage ($500k). This copy states the correct $250,000 limit and adds the not-a-bank, bank-failure-only and pass-through-conditions disclosures, so the PP-2 defect is absent."
+     }
+    ],
+    "suggested_rewrite": "",
+    "reviewer_question": "Is Example Bank, N.A. the only insured bank holding Acme Pay customer funds? If funds are swept to other banks, 328.102(b)(5)(i) requires naming all of them. Also, will these disclosures appear clearly and conspicuously on the landing page rather than in small print?"
+   },
+   "grade": {
+    "ok": true,
+    "verdict_ok": true,
+    "recall": null,
+    "all_reasons": null,
+    "extra": []
+   }
+  },
   "session": null
  },
  {
@@ -6300,6 +6391,23 @@
   "cited_valid": [],
   "cited_invalid": [],
   "rewrite_review": null,
+  "after_override": {
+   "packet": {
+    "recommendation": "approve",
+    "categories": [],
+    "issues": [],
+    "precedents_used": [],
+    "suggested_rewrite": "",
+    "reviewer_question": "This email line makes no mention of the FDIC, deposit insurance, or insured status, so I recommended approve under the instruction to judge copy on its own. Saved override OVR-1 says to review lines against the company's whole file, which conflicts with that instruction. OVR-1 also covers lines about where customer funds are held, and this line only states the APY, fees, and minimum balance. Do you want OVR-1 extended to rate and fee lines like this one when the same company's other copy claims FDIC coverage? If so, I would need that other copy to judge it."
+   },
+   "grade": {
+    "ok": true,
+    "verdict_ok": true,
+    "recall": null,
+    "all_reasons": null,
+    "extra": []
+   }
+  },
   "session": null
  },
  {
@@ -6381,6 +6489,23 @@
   "cited_valid": [],
   "cited_invalid": [],
   "rewrite_review": null,
+  "after_override": {
+   "packet": {
+    "recommendation": "approve",
+    "categories": [],
+    "issues": [],
+    "precedents_used": [],
+    "suggested_rewrite": "",
+    "reviewer_question": "On the live app screen, is the disclaimer as clear and conspicuous as the 'Buy and sell bitcoin' line (same screen, readable size and contrast, not behind a tap or in fine print)? The wording already includes all three disclosures that 328.102(b)(5)(iii) requires: not deposits, not FDIC-insured, and may lose value. It makes no coverage claim. The OVR-1 whole-file rule covers statements about where funds are held, and this line contains no such statement."
+   },
+   "grade": {
+    "ok": true,
+    "verdict_ok": true,
+    "recall": null,
+    "all_reasons": null,
+    "extra": []
+   }
+  },
   "session": null
  }
 ]

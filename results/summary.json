@@ -24,7 +24,8 @@
     "main": 0.8889,
     "rewrites": 0.3216,
     "session": 0.3409,
-    "total": 1.5514
+    "override": 0.0394,
+    "total": 1.5908
   },
   "session": {
     "cases": 22,
@@ -32,5 +33,12 @@
     "caught_partner_file": 20,
     "newly_caught": [],
     "lost": []
+  },
+  "override": {
+    "RC-5": "approve",
+    "CTL-1": "approve",
+    "CTL-2": "approve",
+    "CTL-3": "approve",
+    "CTL-4": "approve"
   }
 }

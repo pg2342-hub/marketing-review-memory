@@ -26,7 +26,8 @@
     "session": 0.3409,
     "override": 0.0394,
     "amended": 0.5893,
-    "total": 2.1801
+    "probe": 0.0297,
+    "total": 2.2098
   },
   "session": {
     "cases": 22,
@@ -51,5 +52,14 @@
       "RC-5"
     ],
     "lost": []
+  },
+  "probe": {
+    "cases": 3,
+    "ok": 3,
+    "results": {
+      "PRB-1": "approve",
+      "PRB-2": "approve",
+      "PRB-3": "send_back"
+    }
   }
 }

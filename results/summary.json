@@ -23,13 +23,13 @@
   "cost_usd": {
     "main": 0.8889,
     "rewrites": 0.3216,
-    "session": 0.0,
-    "total": 1.2105
+    "session": 0.3409,
+    "total": 1.5514
   },
   "session": {
-    "cases": 0,
-    "caught_letter_memory": 0,
-    "caught_partner_file": 0,
+    "cases": 22,
+    "caught_letter_memory": 20,
+    "caught_partner_file": 20,
     "newly_caught": [],
     "lost": []
   }

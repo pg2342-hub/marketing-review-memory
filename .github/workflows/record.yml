@@ -1,0 +1,38 @@
+name: record
+on:
+  workflow_dispatch:
+    inputs:
+      phase:
+        description: "main, rewrites, or both"
+        default: both
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: python -m unittest discover -s tests -t .
+      - name: Main batch (with and without memory)
+        if: inputs.phase == 'main' || inputs.phase == 'both'
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: python review.py --phase main
+      - name: Rewrite batch
+        if: inputs.phase == 'rewrites' || inputs.phase == 'both'
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: python review.py --phase rewrites
+      - run: python review.py --grade
+      - name: Commit results
+        run: |
+          git config user.name "Pranav Gudise"
+          git config user.email "273664482+pg2342-hub@users.noreply.github.com"
+          git add results
+          git diff --cached --quiet || git commit -m "Record review results"
+          git push
